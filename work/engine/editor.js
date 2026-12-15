@@ -210,7 +210,11 @@ function bootStationery() {
     do{g.font=fontStyle('body',size);lines=wrap(d.body,width);lead=size*(compact?1.58:Number(d.spacing));if(lines.length*lead<=limit||size<=w*.029)break;size-=1}while(true);
     valid=lines.length*lead<=limit&&Boolean([d.to,d.body,d.from].join('').trim());
     g.textAlign=d.align;const x=d.align==='center'?w/2:d.align==='right'?w-pad:pad;
-    const start=set?top+Math.max(0,limit-lines.length*lead)*(d.set==='post'?.28:.55):top;
+    // Center the visible lines, keeping the whole editing box clear of labels and decorations.
+    const spare=Math.max(0,limit-lines.length*lead);
+    const centered=(h-(lines.length-1)*lead-size)/2;
+    const start=d.align==='center'?Math.max(top,Math.min(top+spare,centered)):
+      set?top+spare*(d.set==='post'?.28:.55):top;
     g.save();g.fillStyle=d.colors.body;g.beginPath();g.rect(0,top,w,limit);g.clip();textLayout.body={left:pad,top:start,width,height:Math.max(lead,lines.length*lead),size,leading:Number(d.spacing),align:d.align};if(activeInline!=='body'||includeEditing===true)lines.forEach((str,i)=>g.fillText(str,x,start+i*lead));g.restore();
     for(const item of d.stamps)stamp(g,item.type,item.x*w,item.y*h,item.s*w);
     if(compact)return;

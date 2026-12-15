@@ -5852,10 +5852,13 @@ function bootStationery() {
   };
   const names={bell:'金铃',cookie:'姜饼星',parcel:'礼物盒',holly:'冬青',star:'金星',bow:'红丝带',seal:'邮戳'};
   const fonts={ink:'"Caveat","Segoe Print","Kaiti SC",KaiTi,cursive',hand:'"Kaiti SC","STKaiti","KaiTi","DFKai-SB",cursive',serif:'"Songti SC",SimSun,"Noto Serif CJK SC",serif',sans:'system-ui,sans-serif',script:'Georgia,"Times New Roman","Kaiti SC",KaiTi,serif'};
+  // Keep a greeting and sign-off already present in the original English letter.
+  const signed = original?.message?.match(/^(Dear [^\n]+)\n([\s\S]+)\n(Love, [^\n]+)$/);
+  const letter = signed ? signed.slice(1) : ['亲爱的朋友：',original?.message||'','——你的朋友'];
   const stock = noel ? ['recipient','message','sender'].map(id=>el(id).textContent) :
     gift ? ['写给今天的寿星','生日快乐！\n愿每个平凡日子，都藏着小小的惊喜。',''] :
-    ['',original.message||'',''];
-  const d=state.design || {to:stock[0],body:stock[1],from:stock[2],paper:'watercolor',align:'left',spacing:'1.7',fonts:{to:'hand',body:'serif',from:'hand'},stamps:[]};
+    letter;
+  const d=state.design || {to:stock[0],body:stock[1],from:stock[2],paper:'watercolor',align:'center',spacing:'1.7',fonts:{to:'hand',body:'hand',from:'hand'},stamps:[]};
   const art=JSON.parse(el('le-set-art')?.textContent||'{}');
   if(art.poinsettia) names.poinsettia='一品红';
   const blossom=new Image();
@@ -6020,11 +6023,15 @@ function bootStationery() {
     function label(part,y,side){let size=w*.058*d.scales[part]/100;g.font=fontStyle(part,size);while(size>13&&g.measureText(d[part]).width>width){g.font=fontStyle(part,--size)}g.fillStyle=d.colors[part];g.textAlign=side;textLayout[part]={left:pad,top:y,width,height:size*1.4,size,leading:1.4,align:side};if(activeInline!==part||includeEditing===true)g.fillText(d[part],side==='right'?w-pad:pad,y,width)}
     label('to',h*.10,'left');label('from',h*.86,'right');
     const top=d.to?h*.23:h*.125,limit=(set&&d.set!=='post'?h*.72:d.from?h*.8:h*.91)-top;
-    let size=(d.set==='wreath'?w*.090:set?w*.063:w*.050)*d.scales.body/100,lines,lead;
+    let size=(d.set==='wreath'?w*.090:set?w*.063:w*.062)*d.scales.body/100,lines,lead;
     do{g.font=fontStyle('body',size);lines=wrap(d.body,width);lead=size*Number(d.spacing);if(lines.length*lead<=limit||size<=w*.029)break;size-=1}while(true);
     valid=lines.length*lead<=limit&&Boolean([d.to,d.body,d.from].join('').trim());
     g.textAlign=d.align;const x=d.align==='center'?w/2:d.align==='right'?w-pad:pad;
-    const start=set?top+Math.max(0,limit-lines.length*lead)*(d.set==='post'?.28:.55):top;
+    // Center the visible lines, keeping the whole editing box clear of labels and decorations.
+    const spare=Math.max(0,limit-lines.length*lead);
+    const centered=(h-(lines.length-1)*lead-size)/2;
+    const start=d.align==='center'?Math.max(top,Math.min(top+spare,centered)):
+      set?top+spare*(d.set==='post'?.28:.55):top;
     g.save();g.fillStyle=d.colors.body;g.beginPath();g.rect(0,top,w,limit);g.clip();textLayout.body={left:pad,top:start,width,height:Math.max(lead,lines.length*lead),size,leading:Number(d.spacing),align:d.align};if(activeInline!=='body'||includeEditing===true)lines.forEach((str,i)=>g.fillText(str,x,start+i*lead));g.restore();
     for(const item of d.stamps)stamp(g,item.type,item.x*w,item.y*h,item.s*w);
     el('le-warning').textContent=valid?'':(d.body.trim()?'文字超出了一页，请减少文字或调紧行距。':'请填写称呼、正文或落款。');el('le-preview').disabled=el('le-save').disabled=!valid;positionInline();persistDraft();
@@ -6244,7 +6251,7 @@ el('le-font').onchange=async()=>{
     preview:async()=>{await settleArt();if(!valid)return;result.srcdoc=html(false);layout.hidden=true;result.hidden=false;el('le-preview').hidden=true;el('le-back').hidden=false;el('le-title').textContent='信封预览';}
   });
   dialog.addEventListener('keydown',e=>e.stopPropagation());switchTab('text');syncPapers();el('le-font').value=d.fonts.body;draw();editorReady=true;
-  if(restored){dirty=true;settleArt().then(applyCurrent)}
+  if(restored || (original && !state.art && !state.composeShare)){dirty=true;settleArt().then(applyCurrent)}
   else if(state.art)el('le-saved').textContent='已载入贺卡中的设计';
 
   if (state.composeShare) {

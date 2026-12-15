@@ -1,7 +1,7 @@
 {
   "glassControls": true,
   "design": {
-    "to": "",
+    "to": "亲爱的朋友：",
     "paper": "meadow",
     "align": "center",
     "spacing": "1.7",
@@ -32,7 +32,7 @@
         "setMark": true
       }
     ],
-    "from": "",
+    "from": "——你的朋友",
     "set": "stargazing"
   },
   "backgroundName": "星夜花海",

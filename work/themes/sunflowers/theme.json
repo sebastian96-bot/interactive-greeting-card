@@ -2,8 +2,8 @@
   "glassControls": true,
   "softBackdrop": true,
   "design": {
-    "to": "",
-    "from": "",
+    "to": "亲爱的朋友：",
+    "from": "——你的朋友",
     "set": "sunflowers-inside",
     "paper": "sunflowers-paper",
     "background": "sunflowers-scene",
