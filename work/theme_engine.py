@@ -51,6 +51,20 @@ def mobile_css(theme):
 
 
 def validate_interactions(live):
+    if 'butterfly' in live:
+        flight = live['butterfly']
+        if 'wish' in live or not any(t.get('butterfly') for t in live.get('taps', [])):
+            raise ValueError('蓝蝶需要独立的花朵点击区')
+        for key in ('approach', 'departure'):
+            path = flight.get(key)
+            if (not isinstance(path, list) or len(path) != 4 or
+                    not all(isinstance(p, list) and len(p) == 2 and
+                            all(type(n) in (float, int) and 0 <= n <= 1280 for n in p) for p in path)):
+                raise ValueError('请检查蓝蝶飞行路线 ' + key)
+        if flight['approach'][-1] != flight['departure'][0]:
+            raise ValueError('蓝蝶停留点不一致')
+        if not all(isinstance(flight.get(k), str) and flight[k].strip() for k in ('hint', 'blessing')):
+            raise ValueError('请填写蓝蝶提示和祝福')
     if 'wish' in live:
         wish = live['wish']
         light = wish.get('light')
@@ -93,7 +107,8 @@ def render(folder, renderer, share_config, preview=False):
     card['image'] = images['cover']
     card['live'] = json.loads(read(folder / 'interactions.json'))
     validate_interactions(card['live'])
-    hint = card['live'].get('wish', {}).get('hint', '点图案互动，点空白处打开贺卡')
+    story = card['live'].get('wish') or card['live'].get('butterfly', {})
+    hint = story.get('hint', '点图案互动，点空白处打开贺卡')
     art = json.loads(read(ROOT / 'set-art.json'))
     reserved = set(art) | {'themePaper', 'starEnvelope', 'plain', 'christmas-room',
                            'ivory', 'watercolor', 'kraft', 'pearl', 'ruled', 'constructor', 'prototype'}

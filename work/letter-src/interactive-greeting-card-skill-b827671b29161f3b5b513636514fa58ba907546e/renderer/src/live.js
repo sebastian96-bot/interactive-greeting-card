@@ -138,7 +138,7 @@ function put(arr, i, a, b, c, d) {
   arr[i * 4 + 3] = d;
 }
 
-export function createLife(def, { reduced = false, onWish = () => {} } = {}) {
+export function createLife(def, { reduced = false, onWish = () => {}, butterfly } = {}) {
   const W = def.w;
   const H = def.h;
   const spec = def.live;
@@ -159,6 +159,7 @@ export function createLife(def, { reduced = false, onWish = () => {} } = {}) {
   const trail = wish ? (reduced ? 1 : 19) : 0;
   let waiting = false, blownAt = null, thanked = false;
   function cancelWish() {
+    butterfly?.stop();
     if (!waiting && blownAt === null) return;
     waiting = thanked = false;
     blownAt = null;
@@ -427,6 +428,7 @@ export function createLife(def, { reduced = false, onWish = () => {} } = {}) {
 
   function step(dt, t, out, input = {}) {
     now = t;
+    butterfly?.step(t);
     const real = dt;
     dt *= pace;
     // held still to be checked: what drifts over the card on its own (snow, fireflies, shooting
@@ -877,6 +879,7 @@ export function createLife(def, { reduced = false, onWish = () => {} } = {}) {
       }
       const zone = zoneAt(x, y);
       if (!zone) return false;
+      if (zone.butterfly && butterfly && !butterfly.start(now)) return true;
       for (const name of zone.kick || []) byName.get(name) && kick(byName.get(name));
       if (zone.hearts) hearts(zone.hearts);
       if (zone.snow) dropSnow(zone.snow);

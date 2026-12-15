@@ -1,0 +1,75 @@
+{
+  "glassControls": true,
+  "softBackdrop": true,
+  "design": {
+    "to": "",
+    "from": "",
+    "set": "sunflowers-inside",
+    "paper": "sunflowers-paper",
+    "background": "sunflowers-scene",
+    "envelopeTheme": "star-bear",
+    "align": "center",
+    "spacing": "1.7",
+    "fonts": {
+      "to": "hand",
+      "body": "hand",
+      "from": "hand"
+    },
+    "colors": {
+      "to": "#884822",
+      "body": "#224944",
+      "from": "#915022"
+    },
+    "scales": {
+      "to": 100,
+      "body": 99,
+      "from": 100
+    },
+    "stamps": [
+      {
+        "type": "leaf",
+        "x": 0.5,
+        "y": 0.77,
+        "s": 0.072,
+        "setMark": true
+      }
+    ]
+  },
+  "backgroundName": "吉维尼的清晨",
+  "paperOption": [
+    "向阳花笺",
+    "#fff9e9",
+    "#faf0d2"
+  ],
+  "setOption": {
+    "name": "池畔生日会",
+    "detail": "花园午茶 · 向阳花笺",
+    "board": "#f3ebcf",
+    "font": "hand",
+    "align": "center",
+    "mark": "leaf",
+    "x": 0.5,
+    "y": 0.77,
+    "s": 0.072
+  },
+  "framing": [
+    [
+      50,
+      50
+    ],
+    [
+      50,
+      50
+    ],
+    [
+      50,
+      50
+    ],
+    [
+      50,
+      50
+    ]
+  ],
+  "fallbackColor": "#91b5aa",
+  "accent": "#214f49"
+}

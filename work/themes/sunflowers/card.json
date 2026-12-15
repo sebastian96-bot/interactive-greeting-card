@@ -1,0 +1,16 @@
+{
+  "name": "向日葵 · 把晴天送给你",
+  "alt": "晨光洒在睡莲池上，一大一小两朵向日葵迎着光，柳叶从左上垂下。",
+  "insideAlt": "池畔的生日蛋糕和向日葵，一只蓝蝶飞来赴约。",
+  "galleryAlt": "莫奈油画风的金色向日葵与粉睡莲",
+  "teaser": "轻点向日葵，等一只蓝蝶飞来",
+  "shape": "original",
+  "finish": "paint",
+  "relief": 1.32,
+  "paper": "cream",
+  "message": "生日快乐！\n\n把今天的晴天\n藏进这朵向日葵里。\n愿你新的一岁，\n有花看，有人陪，\n也有空慢慢晒太阳。",
+  "back": [
+    "把晴天送给你",
+    "Joyeux anniversaire"
+  ]
+}

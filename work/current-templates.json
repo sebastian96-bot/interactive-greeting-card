@@ -1,11 +1,13 @@
 {
   "engine": [
-    "star-bear.html"
+    "star-bear.html",
+    "sunflowers.html"
   ],
   "templates": [
     "star-bear.html",
     "window-snow.html",
     "lantern-stars.html",
+    "sunflowers.html",
     "christmas-fawn.html",
     "flower-card.html",
     "cute-birthday.html",

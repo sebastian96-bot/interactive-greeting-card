@@ -91,7 +91,10 @@ const GiftEnvelope = (() => {
   }
   seal.addEventListener('click',open);
   skip.addEventListener('click',()=>{if(ready)finish();});
-  replay.addEventListener('click',()=>{reset();seal.focus();});
+  replay.addEventListener('click',()=>{
+    frame?.contentWindow?.postMessage('greeting:replay','*');
+    reset();seal.focus();
+  });
   return {
     withOpeningSound(html){
       // The viewer owns playback, even when an older export embeds a previous sound.

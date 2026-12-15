@@ -338,9 +338,14 @@ export async function mount(root, data) {
   });
 
   openBtn.addEventListener('click', () => stage.toggleOpen());
-  if (defs.some(def => def.live?.wish)) {
+  if (defs.some(def => def.live?.wish || def.live?.butterfly)) {
     window.addEventListener('message', event => {
-      if (event.source === parent && event.data === 'greeting:replay') stage.cancelWish();
+      if (event.source !== parent || event.data !== 'greeting:replay') return;
+      stage.cancelWish();
+      if (defs[state.index]?.live?.butterfly) {
+        stage.setOpen(false);
+        stage.turnTo('front');
+      }
     });
   }
   if (page.turnOver === false) turnBtn.hidden = true;

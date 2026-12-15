@@ -56,6 +56,9 @@
 #gift-wrap[data-envelope-theme=star-bear] .gift-flap-face:not(.inside){background-image:linear-gradient(150deg,#284b9780,#091b5680),var(--env-illustration);background-size:cover,180% auto;background-position:center,left top}
 #gift-wrap[data-envelope-theme=star-bear] .gift-flap-face.inside{background-color:#132b63}
 #gift-wrap[data-envelope-theme=star-bear] .gift-flap{filter:drop-shadow(0 3px 3px #010c37aa)}
+#gift-wrap[data-sunflower] .gift-flap-face:not(.inside){background-image:linear-gradient(135deg,#4a837951,#4d879426),var(--env-illustration);background-size:cover,100% auto;background-position:center,center top}
+#gift-wrap[data-sunflower] .gift-flap-face.inside{background-color:#61918b}
+#gift-wrap[data-sunflower] .gift-flap{filter:drop-shadow(0 3px 3px #163e437a)}
 #gift-wrap[data-envelope-theme=pearl] .gift-bottom{background-image:linear-gradient(120deg,#ffffff44,transparent 45%,#e5d4f51a 70%,#ffffff55),var(--paper-texture)}
 
 /* Phone controls stay outside the artwork and browser gesture area. */

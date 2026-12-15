@@ -11,6 +11,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { drawFaces, IVORY } from './faces.js';
 import { paintHearts } from './hearts.js';
 import { createLife } from './live.js';
+import { makeButterfly } from './butterfly.js';
 import { paintSnow } from './snow.js';
 import {
   GLINT_FRAG,
@@ -324,7 +325,9 @@ export function createStage(
 
     // A painted card (def.paint) is impasto rather than foil on stock, all of it, inside and out.
     // One that comes alive (def.live) has lights in its front, and pieces of it standing off it.
-    const life = def.live && liftMask ? createLife(def, { reduced, onWish }) : null;
+    const butterfly = def.live?.butterfly && liftMask
+      ? makeButterfly(def, coverU, own, reduced, onWish) : null;
+    const life = def.live && liftMask ? createLife(def, { reduced, onWish, butterfly }) : null;
     const vec4s = (n) => ({ value: Array.from({ length: n }, () => new THREE.Vector4()) });
     const liveU = life && {
       uLift: { value: liftMask },
@@ -538,6 +541,7 @@ export function createStage(
     root.rotation.order = 'YXZ';
     const spine = new THREE.Group();
     const hinge = new THREE.Group();
+    if (butterfly) hinge.add(butterfly.group);
     hinge.add(cover, ...(topper ? [topper] : []), ...coverShadows, ...lively);
     spine.add(back, insert, hinge, ...backShadows);
     root.add(spine);

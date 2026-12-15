@@ -6,18 +6,18 @@
 
 点一下火漆，抽出画着星空的卡片。轻触蛋糕上的烛火，许个愿，再点一次，等流星划过。点空白处，就能读到写在里面的信。
 
-## 三封可以亲手拆开的信
+## 四封可以亲手拆开的信
 
-| [星夜小熊](https://sebastian96-bot.github.io/interactive-greeting-card/examples/star-bear.html) | [窗边小猫](https://sebastian96-bot.github.io/interactive-greeting-card/examples/window-snow.html) | [雪夜提灯](https://sebastian96-bot.github.io/interactive-greeting-card/examples/lantern-stars.html) |
-|:---:|:---:|:---:|
-| [![许愿的小熊](previews/star-bear.jpg)](https://sebastian96-bot.github.io/interactive-greeting-card/examples/star-bear.html) | [![守在窗边的小猫](previews/window-snow.jpg)](https://sebastian96-bot.github.io/interactive-greeting-card/examples/window-snow.html) | [![雪夜的暖灯](previews/lantern-stars.jpg)](https://sebastian96-bot.github.io/interactive-greeting-card/examples/lantern-stars.html) |
-| 吹灭蜡烛，等一颗流星 | 摸摸小猫，摇落花环上的雪 | 轻点红果枝，让雪花落下 |
+| [星夜小熊](https://sebastian96-bot.github.io/interactive-greeting-card/examples/star-bear.html) | [向日葵](https://sebastian96-bot.github.io/interactive-greeting-card/examples/sunflowers.html) | [窗边小猫](https://sebastian96-bot.github.io/interactive-greeting-card/examples/window-snow.html) | [雪夜提灯](https://sebastian96-bot.github.io/interactive-greeting-card/examples/lantern-stars.html) |
+| :---: | :---: | :---: | :---: |
+| [![星夜小熊](previews/star-bear.jpg)](https://sebastian96-bot.github.io/interactive-greeting-card/examples/star-bear.html) | [![向日葵](previews/sunflowers.jpg)](https://sebastian96-bot.github.io/interactive-greeting-card/examples/sunflowers.html) | [![窗边小猫](previews/window-snow.jpg)](https://sebastian96-bot.github.io/interactive-greeting-card/examples/window-snow.html) | [![雪夜提灯](previews/lantern-stars.jpg)](https://sebastian96-bot.github.io/interactive-greeting-card/examples/lantern-stars.html) |
+| 吹灭蜡烛，等一颗流星 | 点一下花朵，等蓝蝶飞来 | 摸摸小猫，摇落花环上的雪 | 轻点红果枝，让雪花落下 |
 
 ## 写一张自己的卡
 
-1. 打开[模板册](https://sebastian96-bot.github.io/interactive-greeting-card/outputs/gallery.html)，选择封面。共有 8 款模板，其中可爱生日英文原版在花信下方另有入口，另附 7 套内页试样。
+1. 打开[模板册](https://sebastian96-bot.github.io/interactive-greeting-card/outputs/gallery.html)，选择封面。共有 9 款模板，其中可爱生日英文原版在花信下方另有入口，另附 7 套内页试样。
 2. 改称呼、正文和落款，选择信纸、背景和信封。预览后点击「下载贺卡」。
-3. 把下载的 HTML 文件发给朋友。收件人用浏览器打开即可拆信。三封示例均可离线体验，手机上打开星夜小熊后还可以放大阅读。
+3. 把下载的 HTML 文件发给朋友。收件人用浏览器打开即可拆信。四封示例均可离线体验，手机上打开星夜小熊后还可以放大阅读。
 
 编辑器会把草稿保存在当前浏览器。公开版没有登录或短链上传功能，分享文件前请先检查内容。请不要把私人贺卡提交到公开仓库。古典生日信的外部字体和音乐需要联网。
 
@@ -54,13 +54,13 @@ python -m pip install Pillow
 $renderer = (Get-Item work/letter-src/*/renderer).FullName
 npm.cmd ci --prefix $renderer
 python -X utf8 work/test_theme_engine.py
-python -X utf8 work/theme_engine.py star-bear
+python -X utf8 work/theme_engine.py star-bear sunflowers
 # 安装浏览器验收工具后，可检查实际下载件
 npm.cmd install -g @playwright/cli
 & ./skills/greeting-card-studio/scripts/verify.ps1 -Theme star-bear
 ```
 
-- [星夜小熊](work/themes/star-bear/) 是可重建主题。`card.json` 存文案，`theme.json` 管信纸与取景，`interactions.json` 定义光源、触摸范围和许愿动作。
+- [星夜小熊](work/themes/star-bear/) 和 [向日葵](work/themes/sunflowers/) 是可重建主题。`card.json` 存文案，`theme.json` 管信纸与取景，`interactions.json` 定义光源、触摸范围、许愿动作和蓝蝶轨迹。
 - [主题引擎](work/theme_engine.py) 把插画、字体、编辑器和 WebGL 渲染器组合成一个 HTML 文件。[信封组件](work/envelope-export.js) 在下载时包装只读贺卡。
 - [其他模板和内页](outputs/) 以可直接使用的 HTML 快照提供。[examples](examples/) 里的收件人演示由编辑器下载生成。重建主题后，重新下载才能更新对应的演示文件。
 - [美术与互动](skills/greeting-card-studio/references/direction.md) · [新建主题与验收](skills/greeting-card-studio/references/production.md) · [上游渲染器与配套技能](work/letter-src/)

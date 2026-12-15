@@ -1,6 +1,9 @@
 // Shared palette and artwork for editor thumbnails and recipient envelopes.
 window.GreetingEnvelopeThemes=(()=>{
   const icons={
+    sunflower:'<circle cx="24" cy="24" r="7"/>'+Array.from({length:14},(_,i)=>
+      '<path transform="rotate('+i*360/14+' 24 24)" d="M24 16Q19 11 24 4Q29 11 24 16Z"/>').join('')+
+      '<path d="M21 22h.3M26 21h.3M24 25h.3M28 25h.3M21 27h.3" stroke-width="2"/>',
     snow:'<path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19M19 9l5 5 5-5M19 39l5-5 5 5M9 20l7-2-2-7M34 37l-2-7 7-2M9 28l7 2-2 7M34 11l-2 7 7 2"/>',
     leaf:'<path d="M15 40Q24 25 32 9M24 28Q9 31 9 20Q20 17 24 28ZM28 20Q39 22 40 12Q30 9 28 20ZM20 34Q33 37 35 28Q25 24 20 34ZM30 14Q19 12 22 5Q30 4 30 14Z"/>',
     pine:'<path d="M23 41L27 7M26 12L16 9M26 16L12 13M25 20L10 18M25 24L11 23M24 28L14 29M27 12L34 7M26 17L38 11M26 21L40 17M25 25L39 23M24 30L36 29"/><ellipse cx="29" cy="35" rx="7" ry="9"/><path d="M23 31l11 7M23 36l8 6M26 27l9 6M34 30l-11 8M35 35l-7 7"/>',
@@ -20,7 +23,10 @@ window.GreetingEnvelopeThemes=(()=>{
   function useIllustration(art){
     const image=art?.starEnvelope;
     if(typeof image!=='string'||image.length>2097152||!/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(image))return;
-    const preset={id:'star-bear',name:'星夜邮笺',desc:'山间灯火 · 金色星月火漆',paper:'#122c68',flap:'#153784',wax:'#d89a38',light:'#ffeb9c',dark:'#88501c',ink:'#fff1b2',foil:'#ffda83',icon:'moon',decor:'stars',image};
+    const preset=art['sunflowers-inside'] ? {
+      id:'star-bear',name:'睡莲池来信',desc:'花船 · 蜜金向日葵火漆',paper:'#accfc1',flap:'#8cbab1',
+      wax:'#d88e22',light:'#ffe18b',dark:'#89420c',ink:'#fff4bf',foil:'#fae498',icon:'sunflower',image
+    } : {id:'star-bear',name:'星夜邮笺',desc:'山间灯火 · 金色星月火漆',paper:'#122c68',flap:'#153784',wax:'#d89a38',light:'#ffeb9c',dark:'#88501c',ink:'#fff1b2',foil:'#ffda83',icon:'moon',decor:'stars',image};
     const index=options.findIndex(item=>item.id===preset.id);
     if(index<0)options.unshift(preset);else options[index]=preset;
   }
@@ -34,6 +40,7 @@ window.GreetingEnvelopeThemes=(()=>{
   function apply(wrap,seal,id){
     const t=find(id);if(!t)return false;
     wrap.dataset.envelopeTheme=t.id;
+    wrap.toggleAttribute('data-sunflower',t.icon==='sunflower');
     wrap.style.setProperty('--env-illustration',t.image?'url("'+t.image+'")':'none');
     for(const key of ['paper','flap','wax','light','dark','ink','foil'])wrap.style.setProperty('--env-'+key,t[key]);
     seal.innerHTML=icon(t);

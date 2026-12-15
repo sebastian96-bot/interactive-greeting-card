@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from art_review import inspect, pending, theme_dir
-from theme_engine import gallery_entry, render
+from theme_engine import gallery_entry, render, validate_interactions
 
 
 def section(page, key):
@@ -77,6 +77,19 @@ class ThemeTest(unittest.TestCase):
         self.change('interactions', wish={'light': 1})
         with self.assertRaisesRegex(ValueError, '烛火'):
             render(self.other, '', '')
+
+
+    def test_butterfly_needs_a_trigger_and_a_continuous_path(self):
+        flight = dict(hint='点花', blessing='生日快乐', approach=[[12, 14]] * 4,
+                      departure=[[12, 14]] * 4)
+        live = dict(butterfly=flight, taps=[])
+        with self.assertRaisesRegex(ValueError, '点击区'):
+            validate_interactions(live)
+        live['taps'].append(dict(butterfly=True, area=[12, 14, 10, 10]))
+        validate_interactions(live)
+        flight['departure'][0] = [250, 350]
+        with self.assertRaisesRegex(ValueError, '停留点'):
+            validate_interactions(live)
 
 
 if __name__ == '__main__':
