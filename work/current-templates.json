@@ -5,21 +5,9 @@
   ],
   "templates": [
     "star-bear.html",
-    "window-snow.html",
-    "lantern-stars.html",
     "sunflowers.html",
-    "christmas-fawn.html",
-    "flower-card.html",
-    "cute-birthday.html",
-    "noel-gold-snow.html",
-    "birthday-letter.html",
-    "内页套装/moon.html",
-    "内页套装/holly.html",
-    "内页套装/post.html",
-    "内页套装/wreath.html",
-    "内页套装/tree.html",
-    "内页套装/ginger.html",
-    "内页套装/hearth.html"
+    "window-snow.html",
+    "lantern-stars.html"
   ],
   "recipients": {}
 }
