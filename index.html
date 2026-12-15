@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星夜邮局 · 互动贺卡工作室</title>
+<meta name="description" content="拆开一封会动的信。和小熊许愿，陪小猫看雪，或亲手写一张能离线打开的贺卡。">
+<style>
+*{box-sizing:border-box}
+:root{color:#132b49;background:#faf6ed;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;--book:Georgia,"Songti SC","STSong","SimSun",serif}
+body,h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #c68a32;outline-offset:5px}
+.wrap{width:min(1120px,88vw);margin:auto}
+nav,nav div,.brand,footer,.section{display:flex;align-items:center;justify-content:space-between}
+nav{height:80px;font-size:15px}nav div{gap:30px}.brand{font: bold 21px var(--book);gap:11px;letter-spacing:.08em}
+nav a:hover,footer a:hover,.section a:hover{text-decoration:underline;text-underline-offset:6px}
+header{background:#081d52 url(work/themes/star-bear/background.webp) center/100% 100% no-repeat;color:#fff5db}
+.scene{display:flex;align-items:center;justify-content:space-between;width:min(1060px,82vw);margin:auto;min-height:clamp(530px,45vw,680px);padding:72px 0 88px}
+small{font:600 13px/1.5 Georgia,serif;letter-spacing:.21em;color:#ffda8a}
+h1{font: bold clamp(50px,5.5vw,82px)/1.2 var(--book);margin:20px 0;letter-spacing:.04em}
+.intro p{color:#f5eeda;letter-spacing:.06em}
+.btn{display:inline-flex;align-items:center;gap:24px;margin-top:30px;padding:12px 25px;background:#ffdf9e;color:#102653;border-radius:40px;font-weight:600}
+.btn:hover{background:#ffebbf}
+.stack{position:relative;width:47%;aspect-ratio:1.2;margin-right:1%}
+.stack img{width:57%;position:absolute;inset:3% 29% auto auto;transform:rotate(-9deg);box-shadow:0 18px 30px #0006;border:5px solid #f4e7cb}
+.stack img:first-child{transform:rotate(12deg);inset:4% 2% auto auto}
+@media(prefers-reduced-motion:no-preference){.stack img,article img{transition:transform .4s}.stack:hover img:last-child{transform:translateY(-8px) rotate(-6deg)}article a:hover img{transform:translateY(-5px)}}
+.section{margin:56px 0 26px}h2{font:bold 31px var(--book);letter-spacing:.08em}.section a,article>a:last-child{border-bottom:1px solid #a39374;padding:4px 0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+article img{width:100%;display:block;aspect-ratio:640/760;border-radius:4px}
+h3{font:bold 25px var(--book);margin:23px 0 6px}
+h3 span{float:right;font:20px system-ui}article p{color:#645b51;font-size:15px;margin-bottom:13px}
+footer{margin:64px 0 0;padding:28px 0 40px;border-top:1px solid #d7cdba;color:#5d594e;font-size:14px;gap:20px}
+@media(max-width:760px){
+nav{height:66px;font-size:14px}nav div{gap:16px}.brand{font-size:18px;gap:7px}
+header{background-image:url(work/themes/star-bear/mobile.webp);background-size:cover}
+.scene{text-align:center;flex-direction:column;gap:35px;padding:78px 0 64px;width:94vw}
+.stack{width:min(290px,82%);margin:0 15px 0 0}.stack img{border-width:3px}
+h1{font-size:46px;margin:14px 0}.intro p{font-size:14px}.btn{margin-top:23px;padding:10px 22px}
+.section{margin:36px 0 20px}h2{font-size:24px}.section a{font-size:13px}.grid{grid-template-columns:1fr;gap:38px}
+article img{max-height:470px;object-fit:cover}h3{margin-top:16px}
+footer{flex-wrap:wrap;gap:10px;margin-top:42px}
+}
+</style>
+</head>
+<body>
+<nav class="wrap" aria-label="主导航">
+<a class="brand" href="./"><svg aria-hidden="true" width="29" height="27" viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="1" y="5" width="29" height="21" rx="2"/><path d="m2 7 14 11L29 7"/><path fill="#d19039" stroke="#faf6ed" d="m23 0 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg>星夜邮局</a>
+<div><a href="#letters">作品</a><a href="outputs/gallery.html">模板册</a><a href="https://github.com/sebastian96-bot/interactive-greeting-card">GitHub ↗</a></div>
+</nav>
+<header><div class="scene">
+<div class="intro"><small>THE NIGHT POST &nbsp; / &nbsp; 01</small>
+<h1>今晚的星星，<br>分你一半。</h1>
+<p>拆开信封，点亮烛火，和小熊许个愿。</p>
+<a class="btn" href="examples/star-bear.html">拆开这封信 <span>→</span></a></div>
+<a class="stack" href="examples/star-bear.html" aria-label="打开星夜小熊生日贺卡"><img src="work/themes/star-bear/inside.webp" alt=""><img src="work/themes/star-bear/cover.webp" alt="小熊捧着一块点了蜡烛的樱桃蛋糕"></a>
+</div></header>
+<main class="wrap" id="letters">
+<div class="section"><h2>三封来信</h2><a href="outputs/gallery.html">全部模板与信纸 →</a></div>
+<div class="grid">
+<article><a href="examples/star-bear.html"><img src="previews/star-bear.jpg" alt="星空下的小熊与生日蛋糕"><h3>星夜小熊 <span>↗</span></h3><p>再点一次烛火，吹灭蜡烛，等流星划过。</p></a><a href="outputs/star-bear.html#edit-letter">用这款写信 →</a></article>
+<article><a href="examples/window-snow.html"><img src="previews/window-snow.jpg" alt="红围巾小猫守在窗边"><h3>窗边小猫 <span>↗</span></h3><p>摸摸小猫，再轻点红果花环抖落积雪。</p></a><a href="outputs/window-snow.html#edit-letter">用这款写信 →</a></article>
+<article><a href="examples/lantern-stars.html"><img src="previews/lantern-stars.jpg" alt="飘雪夜里的一盏暖灯"><h3>雪夜提灯 <span>↗</span></h3><p>点亮提灯，看看雪花如何掠过红果枝。</p></a><a href="outputs/lantern-stars.html#edit-letter">用这款写信 →</a></article>
+</div>
+<footer><span>写好后点「下载贺卡」，把 HTML 文件送给朋友。</span><a href="https://github.com/sebastian96-bot/interactive-greeting-card/tree/main/skills/greeting-card-studio">互动贺卡工作室 · Skill ↗</a></footer>
+</main></body></html>

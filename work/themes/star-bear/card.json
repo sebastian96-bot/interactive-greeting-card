@@ -1,0 +1,16 @@
+{
+  "name": "星夜小熊 · 把星星分你一半",
+  "alt": "蓝毛衣小熊戴着条纹生日帽，在星空和花丛里捧着一块点了蜡烛的樱桃蛋糕。",
+  "shape": "original",
+  "finish": "paint",
+  "relief": 1.6,
+  "paper": "cream",
+  "message": "生日快乐！\n\n今晚的星星，\n分你一半。\n愿你新的一岁，\n天天都有好心情。",
+  "back": [
+    "星夜小熊",
+    "For a friend like you"
+  ],
+  "insideAlt": "两只小熊肩并肩，坐在花丛里看流星",
+  "galleryAlt": "小熊捧着生日蛋糕",
+  "teaser": "点亮烛火，和小熊一起许愿"
+}

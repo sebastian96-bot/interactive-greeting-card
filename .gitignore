@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.playwright-cli/
+__pycache__/
+*.pyc
+*.log
+.env*
+private/
+outputs/成品贺卡/
+work/recipient-sources/

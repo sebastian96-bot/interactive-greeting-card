@@ -1,0 +1,115 @@
+/* One optical surface for the card, reader and the outer replay control. */
+:is(#gift-wrap ~ #gift-replay, #stars-picture div, .gc-dock, .gc .star-flat div)[data-glass] {
+  --glass-ink: #f7fbff;
+  --glass-tint: rgba(13,36,73,.32);
+  --glass-shadow: 0 1px 3px #00133699;
+  --glass-wash: #e6f6ff26;
+  --glass-active: #e6f5ff38;
+  --glass-filter: saturate(125%) blur(3.5px);
+  --glass-x: 24%;
+  --glass-y: 0%;
+  border-radius:999px;
+  border:1px solid #e3f5ff59;
+  background:
+    radial-gradient(ellipse 65% 95% at var(--glass-x) var(--glass-y),#f4fbff38,transparent 85%),
+    linear-gradient(163deg,#cce7ff2b 2%,#e1edff09 49%,#93b9fc21 100%),
+    var(--glass-tint);
+  box-shadow:inset 0 1px 0 #ffffff91,inset 1px 0 1px #fff4,inset 0 -1px 1px #cce5ff63,
+    inset 0 -4px 9px #adcbff20,0 3px 6px #00113129,0 9px 22px -6px #000e3085;
+  -webkit-backdrop-filter:var(--glass-filter);
+  backdrop-filter:var(--glass-filter);
+  color:var(--glass-ink);
+  text-shadow:var(--glass-shadow);
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#stars-picture div[data-glass], .gc .star-flat div[data-glass] { position:relative }
+#stars-picture div[data-glass], .gc .star-flat div[data-glass], .gc .gc-dock[data-glass] {
+  padding:3px; gap:2px;
+}
+#stars-picture:has([data-glass])::backdrop { background:#031334af }
+body:has(#stars-picture[open]) .gc [data-glass] { visibility:hidden }
+@media (orientation:portrait) {
+  /* Clear the replay button when the page fills a short phone screen. */
+  #stars-picture:has([data-glass]) { padding-top:20px }
+  #stars-picture:has([data-glass]) img { max-height:calc(100dvh - 166px) }
+}
+:is(#stationery,body) [data-glass] :is(.gc-tool,.star-action,#view-letter) {
+  position:relative;
+  height:40px;
+  color:var(--glass-ink);
+  font-weight:550;
+  text-shadow:var(--glass-shadow);
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  box-shadow:none;
+  transition:transform .32s cubic-bezier(.2,1.55,.5,1),background-color .22s,box-shadow .22s;
+  -webkit-tap-highlight-color:transparent;
+}
+.gc [data-glass] .gc-tool { width:40px }
+[data-glass] .gc-tool svg { filter:drop-shadow(var(--glass-shadow));width:17px;height:17px }
+:is(#stationery,body) [data-glass] .star-action { font-size:13px;padding-inline:8px }
+/* Extend the touch area into the padding without changing the visible glass. */
+[data-glass] button::after, #gift-wrap ~ #gift-replay[data-glass]::before {
+  content:""; position:absolute; inset:-3px -1px;
+}
+:is(#stationery,body) [data-glass] :is(.gc-tool[data-on],#view-letter) {
+  background:var(--glass-active);
+  box-shadow:inset 0 1px 1px #ffffff47,inset 0 0 0 1px #d4edff30,0 1px 4px #00163414;
+}
+:is(#stationery,body) [data-glass] #view-letter {
+  background:var(--glass-wash);
+  padding-inline:9px;
+}
+#stars-picture [data-glass] button+button::before {
+  content:"";position:absolute;left:-2px;top:12px;bottom:12px;width:1px;background:#e0f4ff4d;
+}
+#gift-wrap ~ #gift-replay[data-glass] {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:38px;padding:8px 12px;cursor:pointer;
+  transition:transform .34s cubic-bezier(.2,1.5,.4,1),box-shadow .2s;
+}
+#gift-wrap ~ #gift-replay[data-glass][hidden] { display:none }
+#gift-wrap ~ #gift-replay[data-glass]::after { content:none }
+#gift-replay[data-glass] svg { width:16px;height:16px;filter:drop-shadow(var(--glass-shadow)) }
+@media(max-width:540px),(max-height:530px) {
+  #gift-wrap ~ #gift-replay[data-glass] { width:38px;height:38px;padding:0;gap:0;font-size:0 }
+  #gift-wrap ~ #gift-replay[data-glass]::before { inset:-4px }
+}
+body[data-card-background="plain"] :is(.gc [data-glass],#gift-wrap ~ #gift-replay),
+#gift-wrap:not(.gift-dark-background):not(.gift-picture-background) ~ #gift-replay[data-glass] {
+  --glass-ink:#152d53;
+  --glass-shadow:0 1px 1px #fff8;
+  --glass-tint:#deeaf578;
+  --glass-wash:#6891b92b;
+  --glass-active:#507bb838;
+  border-color:#5c7daa4a;
+  box-shadow:inset 0 1px 1px #fff,0 4px 16px #11315821;
+}
+@media(hover:hover) {
+  :is(#stationery,body) [data-glass] :is(.gc-tool,.star-action,#view-letter):hover {
+    background-color:var(--glass-active);
+    box-shadow:inset 0 1px 1px #fff5,inset 0 0 0 1px #d4edff45;
+  }
+}
+:is(#stationery,body) [data-glass] :is(button,#view-letter):active,
+#gift-wrap ~ #gift-replay[data-glass]:active {
+  transform:scale(.92);transition-duration:.09s;
+  box-shadow:inset 0 0 14px #e2f6ff55,0 0 12px #a1d7ff66;
+}
+:is(#stationery,body) [data-glass] :is(button,#view-letter):focus-visible,
+#gift-replay[data-glass]:focus-visible {
+  outline:2px solid var(--glass-ink);outline-offset:-4px;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  :is(#gift-wrap ~ #gift-replay,#stars-picture div,.gc-dock,.gc .star-flat div)[data-glass] { --glass-tint:#10254cd9 }
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  :is(#gift-wrap ~ #gift-replay,#stars-picture div,.gc-dock,.gc .star-flat div)[data-glass] {
+    background:#142949;color:#fff;--glass-ink:#fff!important;backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-glass] button, #gift-replay[data-glass] { transition:none!important;transform:none!important }
+}

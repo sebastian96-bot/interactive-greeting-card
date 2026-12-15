@@ -1,0 +1,4 @@
+interface:
+  display_name: "互动贺卡工作室"
+  short_description: "从一句创意制作可拆信封、可互动、适配手机的双页贺卡，并验证下载成品"
+  default_prompt: "用 $greeting-card-studio 给朋友做一张雨天小猫贺卡，温柔地鼓励他，其他细节自由发挥。"

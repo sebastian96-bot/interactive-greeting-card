@@ -1,0 +1,22 @@
+body[data-card-background="christmas-room"] .gc,
+body[data-card-background="christmas-room"] #scene,
+body[data-card-background="christmas-room"] #root > main,
+body[data-card-background="christmas-room"] #le-proof {
+  background: #352b20 var(--card-background-image) center / cover no-repeat !important;
+}
+body[data-card-background="christmas-room"] .gc-hint { color: #ffecd1; text-shadow: 0 1px 3px #000; }
+body[data-card-background="christmas-room"] .gc-dock { background: #fff9edf2; }
+body[data-card-background="christmas-room"] #scene > div:not(.book):not(.controls) { opacity: .15; }
+#stationery nav { flex-wrap: wrap; }
+#stationery nav button { padding-left: 9px; padding-right: 9px; }
+#le-backgrounds { display: grid; gap: 12px; }
+#stationery #le-backgrounds button { padding: 6px; text-align: left; }
+#le-backgrounds img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; }
+#le-backgrounds .original-background { display: block; height: 42px; background: linear-gradient(110deg,#fff,#ece9e1); border-radius: 3px; }
+#le-backgrounds strong { display: block; padding: 8px; font-weight: 500; }
+@media (max-width:680px) {
+  body[data-card-background="christmas-room"] .gc,
+  body[data-card-background="christmas-room"] #scene,
+  body[data-card-background="christmas-room"] #root > main,
+  body[data-card-background="christmas-room"] #le-proof { background-position: 18% center !important; }
+}

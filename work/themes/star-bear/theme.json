@@ -1,0 +1,76 @@
+{
+  "glassControls": true,
+  "design": {
+    "to": "",
+    "paper": "meadow",
+    "align": "center",
+    "spacing": "1.7",
+    "fonts": {
+      "to": "hand",
+      "body": "hand",
+      "from": "hand"
+    },
+    "colors": {
+      "to": "#a23d29",
+      "body": "#233657",
+      "from": "#864531"
+    },
+    "scales": {
+      "to": 100,
+      "body": 90,
+      "from": 100
+    },
+    "envelopeTheme": "star-bear",
+    "starEdition": 2,
+    "background": "star-meadow",
+    "stamps": [
+      {
+        "type": "star",
+        "x": 0.5,
+        "y": 0.776,
+        "s": 0.063,
+        "setMark": true
+      }
+    ],
+    "from": "",
+    "set": "stargazing"
+  },
+  "backgroundName": "星夜花海",
+  "paperOption": [
+    "星夜花笺",
+    "#ffe8b9",
+    "#eddab5"
+  ],
+  "setOption": {
+    "name": "一起看星星",
+    "detail": "星夜插画 · 星夜花笺",
+    "board": "#f3deb3",
+    "font": "hand",
+    "align": "center",
+    "mark": "star",
+    "x": 0.5,
+    "y": 0.776,
+    "s": 0.063
+  },
+  "framing": [
+    [
+      66,
+      26
+    ],
+    [
+      23,
+      26
+    ],
+    [
+      14,
+      26
+    ],
+    [
+      50,
+      30
+    ]
+  ],
+  "fallbackColor": "#071947",
+  "accent": "#142d60",
+  "legacyDraft": true
+}

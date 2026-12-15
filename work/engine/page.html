@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%%title%%</title>
+<meta name="description" content="An interactive greeting card. Tap it to open it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="%%title%%">
+<meta property="og:description" content="An interactive greeting card. Tap it to open it.">
+<meta name="theme-color" content="#ffffff">
+<style>%%style%%</style>
+<script type="text/plain" id="snow-credits">%%credits%%</script><style id="card-background-style">%%background_css%%</style><script id="card-background-data" type="application/json">%%backgrounds%%</script><script type="application/json" id="card-theme">%%theme%%</script>
+<script id="card-background-runtime">%%backdrop%%</script><style id="star-meadow-style">%%mobile_css%%</style></head>
+<body>
+<main class="gc">
+  <canvas class="gc-canvas" aria-label="A greeting card in 3D. Tap it, or press O, to open it and read inside; drag it sideways, or press T, to turn it over."></canvas>
+  <p class="gc-loading">正在展开贺卡…</p>
+  <header class="gc-head" hidden>
+    <h1 class="gc-heading"></h1>
+    <p class="gc-sub"></p>
+  </header>
+  <p class="gc-hint" role="status">%%hint%%</p>
+  <nav class="gc-dock" aria-label="Card">
+    <div class="gc-rail" hidden></div>
+    <span class="gc-divider" hidden></span>
+    <button type="button" class="gc-tool" data-act="open" aria-label="打开或合上贺卡" aria-pressed="false" title="Open (O)">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4h11v16H9z"/><path d="M9 4 3.5 6.5v15.5L9 20"/></svg>
+    </button>
+    <button type="button" class="gc-tool" data-act="turn" aria-label="翻到另一面" title="Turn over (T)">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></svg>
+    </button>
+  </nav>
+  <p class="gc-sr" aria-live="polite"></p>
+  <div class="gc-fallback" hidden>
+    <img alt="">
+    <p class="gc-letter"></p>
+  </div>
+</main>
+<script id="card-data" type="application/json">%%card_data%%</script>
+<script>%%renderer%%</script>
+<script type="application/json" id="le-set-art">%%art%%</script><script id="cat-opening-dust">%%dust%%</script>
+<style>%%editor_css%%</style>
+<button type="button" id="letter-open">定制内页</button>
+<dialog id="stationery" aria-labelledby="le-title">
+<header><h2 id="le-title">内页工坊</h2><span id="le-saved" role="status">修改后自动保存</span><button type="button" id="le-close">完成</button></header>
+<div id="le-layout"><div id="le-proof"><div id="le-pair"><img id="le-left" alt="左页固定装饰"><div id="le-sheet-wrap"><div id="le-sticker-layer"></div><div id="le-selection" hidden><button type="button" class="le-resize nw" data-corner="nw" aria-label="拖动左上角缩放贴纸"></button><button type="button" class="le-resize ne" data-corner="ne" aria-label="拖动右上角缩放贴纸"></button><button type="button" class="le-resize sw" data-corner="sw" aria-label="拖动左下角缩放贴纸"></button><button type="button" class="le-resize se" data-corner="se" aria-label="拖动右下角缩放贴纸"></button></div><canvas id="le-sheet" width="720" height="1080" aria-label="信纸预览，拖动贴纸可调整位置"></canvas><div class="le-inline" id="le-inline-to" contenteditable="plaintext-only" role="textbox" aria-label="直接编辑称呼" data-placeholder="写下称呼"></div><div class="le-inline" id="le-inline-body" contenteditable="plaintext-only" role="textbox" aria-label="直接编辑正文" aria-multiline="true" data-placeholder="在这里写下祝福"></div><div class="le-inline" id="le-inline-from" contenteditable="plaintext-only" role="textbox" aria-label="直接编辑落款" data-placeholder="署名"></div></div></div></div>
+<div id="le-panel"><nav aria-label="内页编辑工具"><button data-tab="sets">套装</button><button data-tab="text">文字</button><button data-tab="paper">纸张</button><button data-tab="stamps">贴纸</button><button data-tab="background">背景</button></nav>
+<div data-pane="sets"><div id="le-sets"></div><p class="le-info">选择整套搭配，再按需要修改文字和右页贴纸。</p></div>
+<div data-pane="background" hidden><div id="le-backgrounds"></div></div><div data-pane="text"><label>称呼<input id="le-to" maxlength="45"></label><label>正文<textarea id="le-body" maxlength="1000"></textarea></label><label>落款<input id="le-from" maxlength="45"></label>
+<div class="le-row"><label>应用字体到<select id="le-target"><option value="body">正文</option><option value="to">称呼</option><option value="from">落款</option></select></label><label>字形<select id="le-font"><option value="ink">英文手写</option><option value="hand">手写楷体</option><option value="serif">经典宋体</option><option value="sans">简洁黑体</option><option value="script">英文斜体</option></select></label></div>
+<label>文字颜色<input type="color" id="le-color" value="#484139"></label>
+<p id="le-font-note" class="le-info" hidden>中文可选择手写楷体、经典宋体或简洁黑体。</p><label>字号 <output id="le-size-value">100%</output><input id="le-size" type="range" min="70" max="150" step="5" value="100"></label>
+<div class="le-row"><label>正文对齐<select id="le-align"><option value="left">靠左</option><option value="center">居中</option><option value="right">靠右</option></select></label><label>行距<select id="le-spacing"><option value="1.43">紧凑</option><option value="1.7">舒展</option><option value="1.98">宽松</option></select></label></div>
+</div><div data-pane="paper" hidden><p class="le-caption">信纸材质</p><div class="le-options" id="le-papers"></div></div>
+<div data-pane="stamps" hidden><p class="le-caption">添加贴纸</p><div class="le-options" id="le-stamps"></div><p class="le-info">拖动纸上的贴纸调整位置，拖动选中框的角点调整大小。</p><div id="le-adjust" hidden><button type="button" id="le-remove">移除选中贴纸</button></div></div>
+<p id="le-warning" role="status"></p></div></div>
+<iframe id="le-result" title="互动贺卡预览" hidden></iframe>
+<footer><button id="le-back" hidden>返回编辑</button><button id="le-preview">预览成卡</button><button class="le-primary" id="le-save">下载贺卡</button></footer></dialog>
+
+
+%%control_styles%%
+<script type="application/json" id="letter-state">%%state%%</script>
+<script>%%program%%</script></body>
+</html>

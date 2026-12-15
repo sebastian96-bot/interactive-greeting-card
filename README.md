@@ -1,0 +1,68 @@
+# 星夜邮局 · 互动贺卡工作室
+
+[![今晚的星星，分你一半。点击拆开星夜小熊的信](previews/hero.jpg)](https://sebastian96-bot.github.io/interactive-greeting-card/examples/star-bear.html)
+
+[逛作品集](https://sebastian96-bot.github.io/interactive-greeting-card/) · [选一款模板写信](https://sebastian96-bot.github.io/interactive-greeting-card/outputs/gallery.html) · [查看制作 Skill](skills/greeting-card-studio/SKILL.md) · [下载完整项目](https://github.com/sebastian96-bot/interactive-greeting-card/archive/refs/heads/main.zip)
+
+点一下火漆，抽出画着星空的卡片。轻触蛋糕上的烛火，许个愿，再点一次，等流星划过。点空白处，就能读到写在里面的信。
+
+## 三封可以亲手拆开的信
+
+| [星夜小熊](https://sebastian96-bot.github.io/interactive-greeting-card/examples/star-bear.html) | [窗边小猫](https://sebastian96-bot.github.io/interactive-greeting-card/examples/window-snow.html) | [雪夜提灯](https://sebastian96-bot.github.io/interactive-greeting-card/examples/lantern-stars.html) |
+|:---:|:---:|:---:|
+| [![许愿的小熊](previews/star-bear.jpg)](https://sebastian96-bot.github.io/interactive-greeting-card/examples/star-bear.html) | [![守在窗边的小猫](previews/window-snow.jpg)](https://sebastian96-bot.github.io/interactive-greeting-card/examples/window-snow.html) | [![雪夜的暖灯](previews/lantern-stars.jpg)](https://sebastian96-bot.github.io/interactive-greeting-card/examples/lantern-stars.html) |
+| 吹灭蜡烛，等一颗流星 | 摸摸小猫，摇落花环上的雪 | 轻点红果枝，让雪花落下 |
+
+## 写一张自己的卡
+
+1. 打开[模板册](https://sebastian96-bot.github.io/interactive-greeting-card/outputs/gallery.html)，选择封面。共有 8 款模板，其中可爱生日英文原版在花信下方另有入口，另附 7 套内页试样。
+2. 改称呼、正文和落款，选择信纸、背景和信封。预览后点击「下载贺卡」。
+3. 把下载的 HTML 文件发给朋友。收件人用浏览器打开即可拆信。三封示例均可离线体验，手机上打开星夜小熊后还可以放大阅读。
+
+编辑器会把草稿保存在当前浏览器。公开版没有登录或短链上传功能，分享文件前请先检查内容。请不要把私人贺卡提交到公开仓库。古典生日信的外部字体和音乐需要联网。
+
+![星夜小熊展开后的插画和信纸](previews/inside.jpg)
+
+## 在 Codex 中使用 Skill
+
+下载并解压整个仓库，或执行下面的命令。只用现成模板时，直接打开 `index.html` 即可，无需安装开发依赖。
+
+```powershell
+git clone https://github.com/sebastian96-bot/interactive-greeting-card.git
+Set-Location interactive-greeting-card
+```
+
+在 Codex 中打开仓库，直接指定 [SKILL.md](skills/greeting-card-studio/SKILL.md) 作为制作说明。也可以在仓库根目录运行下列命令安装到个人技能目录，重新打开会话后使用 `$greeting-card-studio`。如果本机已装同名技能，先比较两个版本。
+
+```powershell
+$skills = Join-Path $HOME '.codex/skills'
+New-Item -ItemType Directory -Force -Path $skills | Out-Null
+if (Test-Path "$skills/greeting-card-studio") { throw '已有同名技能，请先比较版本' }
+Copy-Item -Recurse -LiteralPath skills/greeting-card-studio -Destination $skills
+```
+
+> 用 $greeting-card-studio 做一张雨天小猫贺卡。点窗上的雾气，露出一盏小灯。翻开后写着「今天不用赶路。雨停之前，坐我旁边吧。」先给我两种封面构图。
+
+Skill 需要配合仓库里的引擎、主题和素材使用。新主题的插画需自行提供或使用图像生成工具制作。
+
+## 从源码构建
+
+下面以 Windows PowerShell 为例，需 Python 3.10+、Pillow、Node.js 和 npm。浏览器验收另需 `playwright-cli.cmd` 和 Chrome。
+
+```powershell
+python -m pip install Pillow
+$renderer = (Get-Item work/letter-src/*/renderer).FullName
+npm.cmd ci --prefix $renderer
+python -X utf8 work/test_theme_engine.py
+python -X utf8 work/theme_engine.py star-bear
+# 安装浏览器验收工具后，可检查实际下载件
+npm.cmd install -g @playwright/cli
+& ./skills/greeting-card-studio/scripts/verify.ps1 -Theme star-bear
+```
+
+- [星夜小熊](work/themes/star-bear/) 是可重建主题。`card.json` 存文案，`theme.json` 管信纸与取景，`interactions.json` 定义光源、触摸范围和许愿动作。
+- [主题引擎](work/theme_engine.py) 把插画、字体、编辑器和 WebGL 渲染器组合成一个 HTML 文件。[信封组件](work/envelope-export.js) 在下载时包装只读贺卡。
+- [其他模板和内页](outputs/) 以可直接使用的 HTML 快照提供。[examples](examples/) 里的收件人演示由编辑器下载生成。重建主题后，重新下载才能更新对应的演示文件。
+- [美术与互动](skills/greeting-card-studio/references/direction.md) · [新建主题与验收](skills/greeting-card-studio/references/production.md) · [上游渲染器与配套技能](work/letter-src/)
+
+项目代码和自编 Skill 采用 [MIT](LICENSE)。插画、字体、音乐和第三方组件的来源与使用范围见 [第三方说明](THIRD_PARTY.md)。
