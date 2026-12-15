@@ -15,7 +15,7 @@
 
 ## 写一张自己的卡
 
-1. 打开[模板册](https://sebastian96-bot.github.io/interactive-greeting-card/outputs/gallery.html)，选择封面。共有 9 款模板，其中可爱生日英文原版在花信下方另有入口，另附 7 套内页试样。
+1. 打开[模板册](https://sebastian96-bot.github.io/interactive-greeting-card/outputs/gallery.html)，从星夜小熊、向日葵、窗边小猫和雪夜提灯中选一张，点击封面进入编辑器。
 2. 改称呼、正文和落款，选择信纸、背景和信封。预览后点击「下载贺卡」。
 3. 把下载的 HTML 文件发给朋友。收件人用浏览器打开即可拆信。四封示例均可离线体验，手机上打开星夜小熊后还可以放大阅读。
 
