@@ -327,7 +327,9 @@ export function createStage(
     // One that comes alive (def.live) has lights in its front, and pieces of it standing off it.
     const butterfly = def.live?.butterfly && liftMask
       ? makeButterfly(def, coverU, own, reduced, onWish) : null;
-    const life = def.live && liftMask ? createLife(def, { reduced, onWish, butterfly }) : null;
+    const life = def.live && liftMask ? createLife(def, {
+      reduced, onWish, butterfly, onUnlock: () => setOpen(true, true),
+    }) : null;
     const vec4s = (n) => ({ value: Array.from({ length: n }, () => new THREE.Vector4()) });
     const liveU = life && {
       uLift: { value: liftMask },

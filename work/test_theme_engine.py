@@ -73,6 +73,17 @@ class ThemeTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing'):
             render(self.other, '', '')
 
+    def test_scan_requires_zone_and_valid_box(self):
+        scan = dict(hint='点图案', prompt='扫描中', blessing='已解锁', box=[10, 20, 30, 40])
+        live = dict(scan=scan, taps=[])
+        with self.assertRaisesRegex(ValueError, '点击区'):
+            validate_interactions(live)
+        live['taps'].append(dict(scan=True, area=[25, 40, 20, 25]))
+        validate_interactions(live)
+        scan['box'][2] = 0
+        with self.assertRaisesRegex(ValueError, '扫描区域'):
+            validate_interactions(live)
+
     def test_wish_requires_tappable_candle(self):
         self.change('interactions', wish={'light': 1})
         with self.assertRaisesRegex(ValueError, '烛火'):

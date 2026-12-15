@@ -138,7 +138,7 @@ function put(arr, i, a, b, c, d) {
   arr[i * 4 + 3] = d;
 }
 
-export function createLife(def, { reduced = false, onWish = () => {}, butterfly } = {}) {
+export function createLife(def, { reduced = false, onWish = () => {}, onUnlock = () => {}, butterfly } = {}) {
   const W = def.w;
   const H = def.h;
   const spec = def.live;
@@ -154,12 +154,21 @@ export function createLife(def, { reduced = false, onWish = () => {}, butterfly 
   const hy = (y) => 1 - y / H;
 
   let now = 0;
+  // Decorative scanner in print coordinates. Only a tap on the artwork starts it.
+  const scan = spec.scan;
+  const beam = scan && !reduced ? 37 : 0;
+  let scanStart = null, unlocked = false;
   // The idle, waiting and blown-out states use the same clock as the rest of the print.
   const wish = spec.wish;
   const trail = wish ? (reduced ? 1 : 19) : 0;
   let waiting = false, blownAt = null, thanked = false;
   function cancelWish() {
     butterfly?.stop();
+    if (scanStart !== null) {
+      scanStart = null;
+      unlocked = false;
+      onWish(null);
+    }
     if (!waiting && blownAt === null) return;
     waiting = thanked = false;
     blownAt = null;
@@ -411,7 +420,7 @@ export function createLife(def, { reduced = false, onWish = () => {}, butterfly 
     turn: rand() * TAU,
   }));
   const glintCount =
-    shining.length + twinkling.length + glimmers.length + (flies ? flies.bugs.length : 0) + SPARKS + (shooting ? 1 : 0) + trail;
+    shining.length + twinkling.length + glimmers.length + (flies ? flies.bugs.length : 0) + SPARKS + (shooting ? 1 : 0) + trail + beam;
 
   // the snow behind the glass: how thick it falls, how far it's drifted and fallen, a flurry
   const fall = { drift: 0, down: 0, flurry: 0 };
@@ -735,6 +744,31 @@ export function createLife(def, { reduced = false, onWish = () => {}, butterfly 
     // the glints: on the lights, on the stars, the fireflies, the sparks, a shooting star
     const gl = out.glints;
     let m = 0;
+    if (scan) {
+      const age = scanStart === null ? -1 : t - scanStart;
+      const duration = reduced ? 0 : 1.25;
+      if (age >= duration && !unlocked) {
+        unlocked = true;
+        onWish('unlocked', scan.blessing);
+      }
+      if (age >= duration + 1.2) {
+        cancelWish();
+        onUnlock();
+      }
+      const [x, y, width, height] = scan.box;
+      const progress = age / (duration || 1);
+      const light = age >= 0 && age < duration ? Math.min(1, progress * 9, (1 - progress) * 9) : 0;
+      for (let j = 0; j < beam; j++, m++) {
+        if (!light) {
+          put(gl.glint, m, 0, 0, 0, 0);
+          continue;
+        }
+        const end = j === 0 || j === beam - 1;
+        put(gl.at, m, u(x + width * j / (beam - 1)), v(y + height * progress), end ? .054 : .024, 0);
+        put(gl.glint, m, 1, .38, .055, light * (end ? 2 : 1.35));
+        put(gl.shape, m, end ? 1 : 0, .005, 0, 0);
+      }
+    }
     for (const g of shining) {
       const level = burn(g, t) * (g.level ?? 1) * (g === glows[wish?.light] ? 1 - dark : 1);
       put(gl.at, m, u(g.at[0]), v(g.at[1]), g.glint.size * (0.8 + 0.5 * g.env), g.turn * 0.25);
@@ -879,6 +913,11 @@ export function createLife(def, { reduced = false, onWish = () => {}, butterfly 
       }
       const zone = zoneAt(x, y);
       if (!zone) return false;
+      if (zone.scan && scan) {
+        if (scanStart !== null) return true;
+        scanStart = now;
+        onWish('scanning', scan.prompt);
+      }
       if (zone.butterfly && butterfly && !butterfly.start(now)) return true;
       for (const name of zone.kick || []) byName.get(name) && kick(byName.get(name));
       if (zone.hearts) hearts(zone.hearts);
