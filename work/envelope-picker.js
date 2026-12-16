@@ -15,13 +15,45 @@ window.setupEnvelopePicker=function(design,actions){
     .le-envelope-flap svg{width:100%;height:100%}.le-envelope-seal{position:absolute;left:50%;top:35%;translate:-50% -50%;display:grid;place-items:center;width:27px;height:27px;border-radius:48%;background:radial-gradient(at 30% 20%,var(--mini-light),var(--mini-wax));color:var(--mini-ink);box-shadow:0 2px 3px #0004,inset 0 0 0 2px #ffffff25}
     .le-envelope-seal svg{width:19px;height:19px}
     #le-envelope-current{font-size:12px;line-height:1.7;margin:8px 0;color:#68715d}
-    #stationery #le-envelope-preview{width:100%}
+    #stationery #le-envelope-preview{width:100%;margin:0 0 8px;background:#405949;color:#fffdf3;padding:9px}
+    #le-arrivals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+    #stationery [data-arrival-choice]{padding:3px;min-width:0;font:12px/2 system-ui;border:1px solid #dbd6c8;
+      border-radius:9px;background:#fffdf8;color:#514c43;position:relative;white-space:nowrap}
+    #stationery [data-arrival-choice][aria-pressed=true]{border-color:#446451;box-shadow:0 0 0 1px #446451;background:#edf3ec;color:#274a35}
+    #stationery [data-arrival-choice][aria-pressed=true]::after{content:'✓';position:absolute;top:5px;right:5px;
+      background:#345642;color:white;border:1px solid #fff9;border-radius:50%;font:12px/16px system-ui;width:16px}
+    #le-arrivals svg{display:block;width:100%;aspect-ratio:1.65;border-radius:6px;background:#28436a}
+    #le-arrivals [data-arrival-choice=courier] svg{background:#c3dfd9}
+    #le-arrivals [data-arrival-choice=desk] svg{background:#ae7138 var(--desk-preview) center 32%/cover}
   `;dialog.append(style);
-  const tab=document.createElement('button');tab.type='button';tab.dataset.tab='envelope';tab.textContent='信封';tab.onclick=()=>actions.tab('envelope');dialog.querySelector('nav').append(tab);
+  const tab=document.createElement('button');tab.type='button';tab.dataset.tab='envelope';tab.textContent='信封与开场';tab.onclick=()=>actions.tab('envelope');dialog.querySelector('nav').append(tab);
   const pane=document.createElement('div');pane.dataset.pane='envelope';pane.hidden=true;
-  pane.innerHTML='<p class="le-caption">给这张贺卡选一个信封</p><p class="le-info">朋友收到后会先看到它，点火漆即可拆开。</p><div id="le-envelopes"></div><p id="le-envelope-current" role="status" aria-live="polite"></p><button type="button" id="le-envelope-preview">预览信封与拆信效果</button>';
+  pane.innerHTML=`
+    <p class="le-caption">开场动画</p>
+    <div id="le-arrivals" role="group" aria-label="开场动画"></div>
+    <button type="button" id="le-envelope-preview">预览开场与拆信</button>
+    <p class="le-caption">信封款式</p>
+    <div id="le-envelopes"></div><p id="le-envelope-current" role="status" aria-live="polite"></p>`;
   dialog.querySelector('#le-panel').append(pane);
+  const arrivals=pane.querySelector('#le-arrivals');
+  const miniLetter='<rect x="32" y="16" width="36" height="30" rx="1" fill="#fff5dc"/><path d="M32 17L50 32L68 17" fill="#efdbb8" stroke="#cdab7b"/><circle cx="50" cy="31" r="5" fill="#ac4032"/>';
+  const openings=[
+    ['paper','星光信笺','<path fill="#ffdb84" d="M15 8l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM80 32l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>'+miniLetter],
+    ['desk','光影书桌','<g transform="rotate(-12 50 31)">'+miniLetter+'</g>'],
+    ['courier','小动物邮差','<path fill="#e9a365" stroke="#724735" d="M26 33L26 9L43 18H57L74 9V33A24 18 0 1 1 26 33Z"/><ellipse fill="#22505a" cx="50" cy="14" rx="19" ry="9"/><circle cx="50" cy="13" r="4" fill="#ffd383"/><g fill="#432a22"><circle cx="40" cy="31" r="3"/><circle cx="60" cy="31" r="3"/><path d="M46 35h8l-4 4z"/></g><g transform="translate(0 27)">'+miniLetter+'</g>']
+  ];
+  const photo=GREETING_ENVELOPE_ASSETS.css.match(/url\("data:image\/webp;base64,[^"]+"\)/);
+  if(photo)arrivals.style.setProperty('--desk-preview',photo[0]);
+  for(const [id,label,icon] of openings){
+    const b=document.createElement('button');
+    b.type='button';b.dataset.arrivalChoice=id;
+    b.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 61">'+icon+'</svg>'+label;
+    b.onclick=()=>{design.arrivalStyle=id;sync();actions.select();};
+    arrivals.append(b);
+  }
   function sync(){
+    const opening=openings.find(([id])=>id===design.arrivalStyle)||openings[0];
+    arrivals.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arrivalChoice===opening[0])));
     pane.querySelectorAll('[data-envelope-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.envelopeChoice===design.envelopeTheme)));
     const selected=themes.find(design.envelopeTheme);
     pane.querySelector('#le-envelope-current').textContent=selected?'已选择：'+selected.name+' · 下载和分享会保留此款信封':'当前保留经典奶油信封，选择上方任一款即可更换。';

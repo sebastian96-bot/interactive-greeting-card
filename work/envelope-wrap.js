@@ -120,10 +120,12 @@ const GiftEnvelope = (() => {
         try{applyBackground({color:'#352b20',image:'url("'+JSON.parse(assets[1]).room+'")',position:innerWidth<=680?'18% 50%':'50% 50%',size:'cover',repeat:'no-repeat'});}catch{}
       }
       const data=html.match(/<script[^>]*id="card-data"[^>]*>([\s\S]*?)<\/script>/);
-      let src='';try{src=JSON.parse(data[1]).cards[0].image||'';}catch{}
+      let card={};try{card=JSON.parse(data[1]).cards[0]||{};}catch{}
+      const src=card.image||'';
       const cover=document.getElementById('gift-cover');
       if(/^data:image\/(png|jpe?g|webp);base64,/i.test(src)){cover.src=src;cover.hidden=false;}else{cover.removeAttribute('src');cover.hidden=true;}
       frame.hidden=false;reset();
+      return {style:design.arrivalStyle, name:card.name};
     },
     loaded(){ready=true;seal.disabled=false;skip.disabled=false;caption.textContent='点一下火漆，拆开这封信';},
     cancel(){++run;ready=false;busy=false;wrap.hidden=true;replay.hidden=true;}

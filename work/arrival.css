@@ -1,0 +1,129 @@
+/* One stage carries the illustrated letter into the saved envelope. */
+#arrival,#arrival-sky,#arrival-dust,#arrival-letter{position:absolute;inset:0;pointer-events:none}
+#arrival{
+  overflow:hidden;background:radial-gradient(ellipse at 42% 36%,#fffaf0 8%,#f6e6ca 68%,#dfc8a7);
+  --sky:linear-gradient(145deg,#ead2b2,transparent 52%,#d5ae80);--ink:#765338;--glint:#b98436;
+  transition:opacity .64s ease
+}
+#arrival[data-scene=winter]{--sky:linear-gradient(150deg,#89a4b6,#e0e7e6 32%,#fff3d9 66%,#e5cfc0);--ink:#524136;--glint:#fff}
+#arrival[data-scene=meadow]{--sky:linear-gradient(155deg,#7fa9a2,#d1dfc5 36%,#fff0c3 73%,#edc985);--ink:#41533e;--glint:#f9ba37}
+#arrival[data-scene=stars]{--sky:radial-gradient(ellipse at 55% 72%,#4b658e,#203863 56%,#091933);--ink:#ffe6bb;--glint:#ffe09b}
+#arrival[data-scene=noel]{--sky:radial-gradient(ellipse at 48% 55%,#625137,#25251f 58%,#101418);--ink:#ffe4ad;--glint:#ffcf76}
+#arrival-sky::before{background:var(--sky);opacity:0;transition:opacity .72s}
+#arrival[data-scene] #arrival-sky::before{opacity:1}
+#arrival-sky::before,#arrival-sky::after{content:"";position:absolute;inset:0}
+#arrival-sky::after{background:linear-gradient(122deg,#fff3cf40 26%,#73522714 28% 30%,#fff6e72b 32% 62%,#6545260d 65%),var(--paper-texture);opacity:.72}
+#arrival:is([data-scene=stars],[data-scene=noel]) #arrival-sky::after{background:var(--paper-texture);opacity:.4}
+#arrival[data-scene=stars]::after{content:"";position:absolute;top:13%;left:65%;width:100px;height:2px;
+  background:linear-gradient(90deg,#ffefb5,transparent);border-radius:100%;box-shadow:-8px 0 9px #ffcf8466;
+  transform:rotate(-28deg);animation:meteor 5s .36s infinite both}
+#arrival-shade{position:absolute;inset:0;width:100%;height:100%;color:#543c23;opacity:.19;filter:blur(7px)}
+#arrival:is([data-scene=stars],[data-scene=noel]) #arrival-shade{opacity:0}
+#arrival-note{
+  position:absolute;top:calc(50% + min(35vw,172px,23vh));width:100%;text-align:center;
+  font:clamp(15px,4.3vw,19px)/2 Georgia,"Songti SC","STSong",SimSun,serif;
+  letter-spacing:.14em;color:var(--ink);transition:color .45s;animation:sky-in .6s .15s both
+}
+#arrival-note::before{content:"";display:block;width:92px;height:12px;margin:0 auto 14px;background:
+  linear-gradient(currentColor,currentColor) left center/35% 1px no-repeat,
+  linear-gradient(currentColor,currentColor) right center/35% 1px no-repeat,
+  radial-gradient(circle,currentColor 2px,transparent 2.5px);opacity:.55}
+#arrival-dust i{position:absolute;width:var(--size);height:var(--size);background:var(--glint);border-radius:50%;box-shadow:0 0 6px var(--glint);animation:mote 5s ease-in-out infinite alternate}
+#arrival[data-scene=winter] i{animation-name:flake}
+#arrival[data-scene=meadow] i{border-radius:90% 10%;height:10px;animation-name:petal}
+#arrival[data-scene=stars] i:nth-child(odd){transform:scale(2);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+#arrival-letter{border-radius:4px;background:linear-gradient(140deg,#fff9ec,#f5e3c5 70%,#ebd4ae);
+  box-shadow:inset 0 0 0 1px #ba945564,0 2px 3px #68431845,0 16px 22px -6px #5f361f47,0 36px 55px -18px #64462045;
+  transition:opacity .46s ease}
+#arrival-letter::after{content:"";position:absolute;inset:0;background:var(--paper-texture);mix-blend-mode:multiply}
+#arrival-letter svg{display:block;width:100%;height:100%}
+#arrival-wax{transform-origin:100px 98px;animation:seal-in .54s .46s cubic-bezier(.2,.8,.25,1.3) both}
+#arrival-glints{transform-origin:100px 98px;animation:glints 1.25s .62s both}
+#gift-wrap.delivering .gift-stage{top:0;transition:scale .68s cubic-bezier(.22,.67,.2,1),rotate .68s,top .68s,width .48s,transform .68s;
+  animation:fly-in .88s cubic-bezier(.18,.66,.23,1),gift-float 6s ease-in-out infinite}
+#gift-wrap.arriving .gift-stage{scale:.62;rotate:-6deg;top:-28px;filter:none}
+#gift-wrap.arriving .gift-envelope,#gift-wrap.arriving .gift-caption,#gift-wrap.arriving #gift-skip{visibility:hidden}
+/* WebKit can paint the reversed liner over a sealed flap during compositing. */
+#gift-wrap:is([data-phase=sealed],[data-phase=unseal]) .gift-flap-face.inside{visibility:hidden}
+#gift-wrap.delivering:not(.arriving) :is(#arrival,#arrival-letter){opacity:0}
+#gift-wrap.delivering:not(.arriving) .gift-envelope{animation:sky-in .43s ease both}
+#gift-wrap.delivering:not(.arriving) :is(.gift-caption,#gift-skip){animation:sky-in .35s .2s both}
+@keyframes sky-in{from{opacity:0}to{opacity:1}}
+@keyframes fly-in{from{transform:translate3d(-36%,-47%,-550px) rotate(-15deg);opacity:0}60%{opacity:1;transform:translate3d(4%,-3%,0) rotate(3deg)}}
+@keyframes seal-in{from{opacity:0;transform:scale(1.45) rotate(14deg)}to{opacity:1;transform:scale(1)}}
+@keyframes glints{0%{opacity:0;transform:scale(.45)}35%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
+@keyframes mote{from{translate:-8px 16px;opacity:.15}to{translate:8px -24px;opacity:.95}}
+@keyframes meteor{0%{opacity:0;transform:rotate(-28deg) translateX(80%)}7%{opacity:1}23%,100%{opacity:0;transform:rotate(-28deg) translateX(-185%)}}
+@keyframes flake{from{translate:-12px -15vh;opacity:0}22%,76%{opacity:.95}to{translate:12px 15vh;opacity:0}}
+@keyframes petal{from{transform:translate(-10px,-9vh) rotate(-70deg);opacity:.18}to{transform:translate(10px,9vh) rotate(70deg);opacity:.9}}
+@media(max-height:460px){#arrival-note::before{margin-bottom:3px}}
+@media(prefers-reduced-motion:reduce){#arrival-glints,#arrival::after{display:none}#arrival-sky::before{transition:none}}
+
+/* Keep both the preview and the exported card on the same animation timeline. */
+#arrival-skip{position:absolute;z-index:4;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));
+  color:#fffdf1;background:#392d23a8;border:1px solid #fffae842;border-radius:22px;padding:10px 16px;
+  font:13px/1.5 system-ui;cursor:pointer;animation:sky-in .3s both}
+#arrival-skip:focus-visible{outline:3px solid #f4bd59;outline-offset:4px}
+#gift-wrap[data-arrival=desk] #arrival{background:#9d5b2d url("arrival-desk.webp") center 37%/cover no-repeat}
+#gift-wrap[data-arrival=desk] #arrival-skip{top:auto;bottom:max(16px,env(safe-area-inset-bottom))}
+@media(max-aspect-ratio:4/5){
+  #gift-wrap[data-arrival=desk] #arrival{background-image:url("arrival-mobile.webp");background-position:center}
+}
+#gift-wrap[data-arrival=desk] #arrival-sky::before{background:linear-gradient(120deg,#49281845,transparent 38%,#ffda8355 55%,#3c200841 84%);
+  animation:desk-light 6s ease-in-out infinite alternate}
+#gift-wrap[data-arrival=desk] #arrival-sky::after{background:radial-gradient(ellipse,transparent 35%,#2c100b55)}
+#gift-wrap[data-arrival=desk] #arrival-shade{color:#341c0a;opacity:.34;transform-origin:top left;animation:desk-breeze 5s ease-in-out infinite alternate}
+#gift-wrap[data-arrival=desk] #arrival-dust i{background:#ffe2a2;box-shadow:0 0 7px #ffc057;width:3px;height:3px;animation-name:mote;clip-path:none;transform:none}
+#gift-wrap[data-arrival=desk] #arrival::after,#gift-wrap[data-arrival=desk] #arrival-glints,#gift-wrap[data-arrival=desk] #arrival-note:not(.delayed){display:none}
+#gift-wrap[data-arrival=desk] #arrival-note.delayed{color:white;text-shadow:0 1px 5px #391908;top:80%}
+#gift-wrap[data-arrival=desk].arriving .gift-stage{scale:.78;rotate:-9deg;top:0;animation:desk-slide 1.26s cubic-bezier(.14,.62,.19,1) both}
+#gift-wrap[data-arrival=desk] #arrival-letter{
+  background:linear-gradient(125deg,#fff4d9,#f6dfb6 72%,#dcb98d);
+  box-shadow:1px 2px 1px #3f180d70,3px 6px 12px #471f1299,10px 18px 32px -10px #3c1b1270}
+#gift-wrap[data-arrival=desk] #arrival-letter::after{background:linear-gradient(121deg,#b37b4070,transparent 42%,#b3814240 75%,#8e5d3736),var(--paper-texture)}
+#gift-wrap[data-arrival=desk] #arrival-wax{animation:none}
+@keyframes desk-slide{
+  from{transform:translate3d(-85vw,35vh,0) rotate(-27deg)}
+  72%{transform:translate3d(3%,1%,0) rotate(2deg)}
+  to{transform:translateY(12px)}
+}
+@keyframes desk-light{from{transform:scale(1.15) translateX(-6%);opacity:.48}to{transform:scale(1.15) translateX(6%);opacity:1}}
+@keyframes desk-breeze{from{transform:scale(1.06) rotate(-3deg)}to{transform:scale(1.12) rotate(4deg)}}
+
+/* The paws sit over the top edge of the letter. Coordinates use the 320-unit SVG. */
+#arrival-letter #postman{display:none;position:absolute;left:-30%;top:-62.86%;width:160%;height:auto;overflow:visible;
+  pointer-events:none}
+#postman :is(.cat,.bear,.rabbit){display:none}
+[data-postman=cat] #postman{--cat-ear:inline;--fur-light:#ffe2a9;--fur:#f8b869;--fur-edge:#d58c4c}
+[data-postman=bear] #postman{--bear-ear:inline;--fur-light:#efbc7e;--fur:#c68654;--fur-edge:#9c5c39}
+[data-postman=rabbit] #postman{--rabbit-ear:inline;--fur-light:#fffefa;--fur:#ffefdd;--fur-edge:#eac29d}
+[data-postman=cat] #postman .cat,[data-postman=bear] #postman .bear,[data-postman=rabbit] #postman .rabbit{display:inline}
+#gift-wrap[data-arrival=courier].arriving .gift-stage{scale:.55;rotate:0deg;top:6vh;animation:post-step .92s ease-out both,gift-float 3.5s 1s infinite}
+#gift-wrap[data-arrival=courier] #arrival-note{top:calc(50% + min(31vw,162px,21vh) + 7vh)}
+#gift-wrap[data-arrival=courier][data-postman] #postman{display:block;animation:post-peek .72s cubic-bezier(.23,.72,.35,1.16) both}
+#gift-wrap[data-arrival=courier]:not(.arriving) #postman{animation:post-bye .28s ease-in both}
+#post-head{transform-origin:160px 170px;animation:post-nod 3.6s .76s ease-in-out infinite}
+#post-eyes{transform-origin:160px 120px;animation:post-blink 3.3s .67s linear infinite}
+#postman .left-ear{transform-origin:105px 73px;animation:post-ear 3s .71s ease infinite}
+#post-wave{transform-origin:229px 178px;animation:post-wave 1.45s 1.22s both}
+#post-rest{animation:post-paw 1.45s 1.22s both}
+@keyframes post-step{0%{transform:translate(-24%,45%) rotate(-9deg);opacity:0}55%{transform:translate(3%,-5%) rotate(3deg)}80%{transform:translate(-1%,6%) rotate(-1deg)}}
+@keyframes post-peek{0%{transform:translateY(38%) scale(.68);opacity:0}54%{opacity:1}100%{transform:none}}
+@keyframes post-bye{to{opacity:0;transform:translateY(25%) scale(.8)}}
+@keyframes post-nod{0%,80%,100%{transform:rotate(0)}25%,50%{transform:rotate(-5deg)}}
+@keyframes post-blink{0%,8%,100%{transform:scaleY(1)}4%{transform:scaleY(.08)}}
+@keyframes post-ear{0%,21%,100%{transform:rotate(0)}9%{transform:rotate(-11deg)}}
+@keyframes post-wave{
+  0%,100%{opacity:0;transform:rotate(72deg) scale(.48)}
+  14%,44%,75%{opacity:1;transform:rotate(16deg)}
+  30%,60%,88%{opacity:1;transform:rotate(-22deg)}
+}
+@keyframes post-paw{0%,100%{opacity:1}10%,92%{opacity:0}}
+@media(max-height:480px){
+  #gift-wrap[data-arrival=courier] #arrival-note::before{display:none}
+  #gift-wrap[data-arrival=courier] #arrival-note{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  #post-wave{display:none}
+  #arrival-sky::before{animation:none!important}
+}
