@@ -15,6 +15,6 @@ await build({
   banner: {
     js: `/* greeting-card renderer, bundled with three.js ${three} (MIT, https://threejs.org; see licenses/three.js-LICENSE.txt) */`,
   },
-  outfile: process.env.OUT ?? '../interactive-greeting-card/assets/greeting-card.js',
+  outfile: process.env.OUT ?? '../../../../skills/greeting-card-studio/assets/greeting-card.js',
   logLevel: 'info',
 });

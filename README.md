@@ -43,7 +43,9 @@ Copy-Item -Recurse -LiteralPath skills/greeting-card-studio -Destination $skills
 
 > 用 $greeting-card-studio 做一张雨天小猫贺卡。点窗上的雾气，露出一盏小灯。翻开后写着「今天不用赶路。雨停之前，坐我旁边吧。」先给我两种封面构图。
 
-Skill 需要配合仓库里的引擎、主题和素材使用。新主题的插画需自行提供或使用图像生成工具制作。
+`greeting-card-studio` 已包含原 `interactive-greeting-card` 的脚本、字体、渲染器和示例，只需安装一次。制作带信封和编辑器的主题时，请在完整仓库中工作。新主题的插画需自行提供或使用图像生成工具制作。
+
+若只想把一张图和祝福做成独立 HTML，可在 [技能目录](skills/greeting-card-studio/) 中按[独立制卡说明](skills/greeting-card-studio/SKILL.md#how-to-make-a-card)运行 `scripts/make_card.py`。烫金预览另需 NumPy。
 
 ## 从源码构建
 
@@ -63,6 +65,6 @@ npm.cmd install -g @playwright/cli
 - [星夜小熊](work/themes/star-bear/) 和 [向日葵](work/themes/sunflowers/) 是可重建主题。`card.json` 存文案，`theme.json` 管信纸与取景，`interactions.json` 定义光源、触摸范围、许愿动作和蓝蝶轨迹。
 - [主题引擎](work/theme_engine.py) 把插画、字体、编辑器和 WebGL 渲染器组合成一个 HTML 文件。[信封组件](work/envelope-export.js) 在下载时包装只读贺卡。
 - [窗边小猫和雪夜提灯](outputs/) 以可直接使用的 HTML 快照提供。[examples](examples/) 里的收件人演示由编辑器下载生成。重建主题后，重新下载才能更新对应的演示文件。
-- [美术与互动](skills/greeting-card-studio/references/direction.md) · [新建主题与验收](skills/greeting-card-studio/references/production.md) · [上游渲染器与配套技能](work/letter-src/)
+- [美术与互动](skills/greeting-card-studio/references/direction.md) · [新建主题与验收](skills/greeting-card-studio/references/production.md) · [上游渲染器源码](work/letter-src/)
 
 项目代码和自编 Skill 采用 [MIT](LICENSE)。插画、字体、音乐和第三方组件的来源与使用范围见 [第三方说明](THIRD_PARTY.md)。

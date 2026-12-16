@@ -32,7 +32,7 @@ New-Item -ItemType Directory -Force -Path "work/dist/$id" | Out-Null
 
 ```powershell
 python -X utf8 work/art_review.py $id --brief inside
-python -X utf8 (Get-Item work/letter-src/*/interactive-greeting-card/scripts/grid.py).FullName "work/themes/$id/cover.webp" --shape original -o "work/dist/$id/grid.png"
+python -X utf8 "$S/scripts/grid.py" "work/themes/$id/cover.webp" --shape original -o "work/dist/$id/grid.png"
 ```
 
 ## 3. 先验草稿，再正式构建

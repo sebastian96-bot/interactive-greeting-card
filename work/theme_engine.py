@@ -13,7 +13,7 @@ from envelope_bundle import export_helper
 
 ENGINE = ROOT / 'engine'
 OUT = ROOT.parent / 'outputs'
-FONT_DIR = next((ROOT / 'letter-src').glob('interactive-greeting-card-skill-*/interactive-greeting-card/assets/fonts'))
+FONT_DIR = ROOT.parent / 'skills/greeting-card-studio/assets/fonts'
 
 
 def read(path):
