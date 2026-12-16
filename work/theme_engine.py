@@ -51,6 +51,16 @@ def mobile_css(theme):
 
 
 def validate_interactions(live):
+    if 'sunrise' in live:
+        story = live['sunrise']
+        light = story.get('light')
+        glows = live.get('glows', [])
+        if (type(light) is not int or not 0 <= light < len(glows)
+                or not any(t.get('sunrise') for t in live.get('taps', []))
+                or any(k in live for k in ('wish', 'scan', 'butterfly'))):
+            raise ValueError('初日互动需要独立的红日光源和点击区域')
+        if not all(isinstance(story.get(k), str) and story[k].strip() for k in ('hint', 'prompt', 'blessing')):
+            raise ValueError('请填写初日提示和祝福')
     if 'scan' in live:
         scan = live['scan']
         if 'wish' in live or 'butterfly' in live or not any(t.get('scan') for t in live.get('taps', [])):
@@ -118,7 +128,7 @@ def render(folder, renderer, share_config, preview=False):
     card['image'] = images['cover']
     card['live'] = json.loads(read(folder / 'interactions.json'))
     validate_interactions(card['live'])
-    story = card['live'].get('wish') or card['live'].get('butterfly') or card['live'].get('scan', {})
+    story = card['live'].get('sunrise') or card['live'].get('wish') or card['live'].get('butterfly') or card['live'].get('scan', {})
     hint = story.get('hint', '点图案互动，点空白处打开贺卡')
     art = json.loads(read(ROOT / 'set-art.json'))
     reserved = set(art) | {'themePaper', 'starEnvelope', 'plain', 'christmas-room',

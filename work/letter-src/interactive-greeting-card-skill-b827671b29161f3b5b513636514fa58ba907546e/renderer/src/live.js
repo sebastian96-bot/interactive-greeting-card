@@ -156,6 +156,8 @@ export function createLife(def, { reduced = false, onWish = () => {}, onUnlock =
   let now = 0;
   // Decorative scanner in print coordinates. Only a tap on the artwork starts it.
   const scan = spec.scan;
+  const sunrise = spec.sunrise;
+  let dawn = null, release = null;
   const beam = scan && !reduced ? 37 : 0;
   let scanStart = null, unlocked = false;
   // The idle, waiting and blown-out states use the same clock as the rest of the print.
@@ -164,6 +166,10 @@ export function createLife(def, { reduced = false, onWish = () => {}, onUnlock =
   let waiting = false, blownAt = null, thanked = false;
   function cancelWish() {
     butterfly?.stop();
+    if (dawn !== null) {
+      dawn = release = null;
+      onWish(null);
+    }
     if (scanStart !== null) {
       scanStart = null;
       unlocked = false;
@@ -465,6 +471,15 @@ export function createLife(def, { reduced = false, onWish = () => {}, onUnlock =
     }
 
     // the lights
+    // Keep the rays in the plane of the print, including when tilted.
+    if (sunrise) {
+      const sun = glows[sunrise.light];
+      const age = release === null ? 0 : t - release;
+      if (age > 4 || (release === null && dawn !== null && t - dawn > 18)) cancelWish();
+      const reach = reduced ? 0 : smooth(0, 1.1, age) * (1 - smooth(2.6, 4, age));
+      const ink = dawn === null ? 0 : reduced ? 0.7 : smooth(0, 0.42, t - dawn) * (1 - smooth(3, 4, age));
+      out.sunrise.set(...sun.at, reach, ink);
+    }
     const ageOfWish = blownAt === null ? -1 : t - blownAt;
     const dark = smooth(0, 0.16, ageOfWish) * (1 - smooth(4.45, 5.15, ageOfWish));
     if (wish) {
@@ -888,6 +903,7 @@ export function createLife(def, { reduced = false, onWish = () => {}, onUnlock =
 
   return {
     glows: glows.length,
+    sunrise: !!sunrise,
     wish: !!wish,
     cancelWish,
     movers: movers.length,
@@ -913,6 +929,17 @@ export function createLife(def, { reduced = false, onWish = () => {}, onUnlock =
       }
       const zone = zoneAt(x, y);
       if (!zone) return false;
+      if (zone.sunrise && sunrise) {
+        if (release !== null || (dawn !== null && now - dawn < 0.35)) return true;
+        if (dawn === null) {
+          dawn = now;
+          onWish('dawn', sunrise.prompt);
+        } else {
+          release = now;
+          onWish('sunrise', sunrise.blessing);
+          if (!reduced) pokes.push(sunrise.light);
+        }
+      }
       if (zone.scan && scan) {
         if (scanStart !== null) return true;
         scanStart = now;

@@ -7,11 +7,20 @@
 #gift-wrap[data-journey] #gift-seal::after{content:"";position:absolute;inset:-115%;background:radial-gradient(closest-side,#fffee2,#f9b6447a 20%,transparent 68%);opacity:var(--stamp-flash,0);pointer-events:none}
 .journey-view,.journey-air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
 .journey-view{z-index:1;background:#100f0e}
+#gift-wrap[data-journey=first-sun] #arrival-skip{color:#ffeacc;background:#211a16db;border-color:#e7c39780}
+#gift-wrap[data-journey=first-sun] #gift-seal::after{background:radial-gradient(closest-side,#ffe6bb88,#da391828 28%,transparent 64%)}
+#gift-wrap[data-journey=first-sun] .journey-line{color:#ffe7c3;text-shadow:0 1px 5px #160d08}
+.journey-view[data-place=first-sun]{background:#1a1614 var(--paper-texture);background-blend-mode:multiply}
+.journey-view[data-place=first-sun]::before{background-position:12% 50%;opacity:var(--land-reveal,0)}
+@media(min-aspect-ratio:31/50) and (max-aspect-ratio:7/5){
+  .journey-view[data-place=first-sun]::before{background-image:var(--land);background-position:8% 50%}
+}
 .journey-view[data-place=sunflowers]{background:linear-gradient(155deg,#819c7e,#b7cedd 46%,#f9eac4)}
 .journey-view[data-place=star-bear]{background:radial-gradient(ellipse at 56% 59%,#214381,#071c52 49%,#061238)}
 .journey-view::before,.journey-view::after{content:"";position:absolute;inset:0}
 .journey-view::before{background:var(--land) center/cover no-repeat}
-@media(max-aspect-ratio:1){.journey-view::before{background-image:var(--portrait)}}
+@media(max-aspect-ratio:1){.journey-view:not([data-place=first-sun])::before{background-image:var(--portrait)}}
+@media(max-aspect-ratio:31/50){.journey-view[data-place=first-sun]::before{background-image:var(--portrait);background-position:50% 12%}}
 .journey-view[data-place=star-bear][data-style=desk]::before{background-size:100% 100%}
 .journey-view[data-place=sunflowers]::after{background:linear-gradient(115deg,#164e4522,transparent 37%,#ffedb577 55%,transparent 74%);mix-blend-mode:screen;animation:pond-sun 5s ease-in-out infinite alternate}
 @keyframes pond-sun{from{transform:translateX(-14%);opacity:.34}to{transform:translateX(10%);opacity:.9}}

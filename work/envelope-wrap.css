@@ -56,6 +56,10 @@
 #gift-wrap[data-envelope-theme=star-bear] .gift-flap-face:not(.inside){background-image:linear-gradient(150deg,#284b9780,#091b5680),var(--env-illustration);background-size:cover,180% auto;background-position:center,left top}
 #gift-wrap[data-envelope-theme=star-bear] .gift-flap-face.inside{background-color:#132b63}
 #gift-wrap[data-envelope-theme=star-bear] .gift-flap{filter:drop-shadow(0 3px 3px #010c37aa)}
+#gift-wrap[data-dawn] .gift-flap-face:not(.inside){background-image:linear-gradient(160deg,#fff4da24,#ac471826),var(--env-illustration);background-size:cover,100% auto;background-position:center,center top}
+#gift-wrap[data-dawn] .gift-flap-face.inside{background:var(--env-wax) var(--paper-texture);background-blend-mode:multiply}
+#gift-wrap[data-dawn] .gift-flap{filter:drop-shadow(0 3px 3px #50250e63)}
+#gift-wrap[data-dawn] #gift-caption{background:#211a16e6;color:#ffe9ce;padding:5px 12px;border-radius:18px;text-shadow:none}
 #gift-wrap[data-sunflower] .gift-flap-face:not(.inside){background-image:linear-gradient(135deg,#4a837951,#4d879426),var(--env-illustration);background-size:cover,100% auto;background-position:center,center top}
 #gift-wrap[data-sunflower] .gift-flap-face.inside{background-color:#61918b}
 #gift-wrap[data-sunflower] .gift-flap{filter:drop-shadow(0 3px 3px #163e437a)}

@@ -262,6 +262,9 @@ export const PANEL_FRAG = /* glsl */ `
   uniform sampler2D uLift;
   uniform float uTime;
   uniform float uLive;   // how much of its life shows: none once the cover's turned away
+  #ifdef SUNRISE
+    uniform vec4 uSunrise;
+  #endif
   #ifdef WISH
     uniform vec4 uWish; // wick in print pixels, seconds since blowout, darkness
   #endif
@@ -344,6 +347,24 @@ export const PANEL_FRAG = /* glsl */ `
     vec4 lift = texture2D(uLift, uv);
   #endif
     vec3 base = texture2D(uMap, uv).rgb;
+  #if defined(SUNRISE) && !defined(PIECE)
+    if (uSunrise.w > 0.0) {
+      vec2 delta = vec2(at.x, 1.0 - at.y) * uCardPx - uSunrise.xy;
+      float radius = length(delta);
+      // Leave a gap for the man on the ladder. Alternate short and long tapered cuts.
+      if (radius > 101.0 && radius < 224.0 && !(delta.x < -25.0 && delta.y > 57.0)) {
+        float a = atan(delta.y, delta.x) * 4.774648;
+        float ray = floor(a + 0.5);
+        float extent = 19.0 + uSunrise.z * (65.0 + 36.0 * sin(ray * 2.1));
+        float d = (radius - 102.0) / extent;
+        float width = 0.14 * (1.0 - 0.8 * d);
+        float mark = (1.0 - smoothstep(width - 0.035, width + 0.035, abs(a - ray)))
+                   * (1.0 - smoothstep(0.9, 1.0, d));
+        vec3 ink = mix(vec3(.94,.76,.49), vec3(.72,.063,.008), smoothstep(.1,.35,base.g));
+        base = mix(base, ink, mark * uSunrise.w * uLive);
+      }
+    }
+  #endif
     vec3 fx = texture2D(uFx, uv).rgb;
   #if defined(WISH) && !defined(PIECE)
     // Remove the painted light before lighting the impasto. Keep the wax below the wick.

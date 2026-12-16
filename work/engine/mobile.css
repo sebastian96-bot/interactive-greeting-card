@@ -1,4 +1,8 @@
 %%framing%%
+body[data-card-background="first-sun-hills"] .gc .gc-hint {
+  background:#211a16e6; color:#ffeac9; text-shadow:none; border-radius:18px; padding:5px 12px;
+}
+body[data-card-background="first-sun-hills"] #stars-picture::backdrop {background:#18120fe8}
 .gc[data-wish] .gc-hint {
   display:block; opacity:1; width:max-content; padding:7px 15px;
   font-size:14px; letter-spacing:.04em; color:#fff3d0;

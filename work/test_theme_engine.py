@@ -28,6 +28,14 @@ class ThemeTest(unittest.TestCase):
         data.update(fields)
         path.write_text(json.dumps(data, ensure_ascii=False), 'utf8')
 
+    def test_sunrise(self):
+        live = dict(sunrise=dict(light=0, hint='点红日', prompt='许愿', blessing='新年快乐'),
+                    glows=[dict(at=[100, 100])], taps=[dict(sunrise=True)])
+        validate_interactions(live)
+        for bad in [dict(glows=[]), dict(taps=[]), dict(wish={})]:
+            with self.assertRaisesRegex(ValueError, '初日'):
+                validate_interactions(dict(live, **bad))
+
     def test_visual_review(self):
         self.change('art', briefs={**inspect(self.other)[0]['briefs'], 'inside': '另一种构图'})
         self.assertEqual(pending(self.other, inspect(self.other)[3]), ['inside'])

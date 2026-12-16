@@ -74,8 +74,42 @@ function createDeliveryScene(place, style, pictures) {
     ctx.quadraticCurveTo(x,y,x,y-r*1.55);ctx.quadraticCurveTo(x,y,x+r,y);
     ctx.quadraticCurveTo(x,y,x,y+r*1.55);ctx.quadraticCurveTo(x,y,x-r,y);ctx.fill();
   }
+  // A forked tail, two articulated wings and a small disc balanced at the beak.
+  function sun(x,y,r){
+    oval(x,y,r,r,'#d53d1a');
+    for(let i=0;i<180;i++){
+      const a=i*2.4, d=r*Math.sqrt(i/180);
+      ctx.fillStyle=i%3?'#ffc8853b':'#6b1e1366';
+      ctx.fillRect(x+Math.cos(a)*d,y+Math.sin(a)*d,r*.031,r*.017);
+    }
+  }
+  function swallow(x,y,scale,t,angle){
+    ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);
+    ctx.fillStyle='#ffe6bb';
+    ctx.fill(new Path2D('M0 0L-8 -2Q-12 -7 -21 -4L-35 -2L-58 -10L-41 0L-57 8L-32 3Q-19 8 -9 2Z'));
+    const beat=Math.sin(t*10);
+    for(const side of [-1,1]){
+      ctx.save();ctx.translate(-18,0);ctx.scale(1,side*(.63+.36*beat));
+      ctx.fill(new Path2D('M5 0Q-1 -21 -39 -26Q-20 -21 -11 1Z'));
+      ctx.restore();
+    }
+    oval(-11,-1,1,1,'#1c1713');
+    ctx.restore();
+  }
   function atmosphere(t){
     ctx.clearRect(0,0,w,h);
+    if(place==='first-sun'){
+      // No dependence on unpublished artwork during a slow download.
+      if(!perform){
+        const radius=unit*.092, x=w*.5,y=h*.43;
+        sun(x,y,radius);
+        for(let i=0;i<3;i++){
+          const a=t*1.3+i*2.09;
+          swallow(x+radius*1.8*Math.cos(a),y+radius*1.35*Math.sin(a),unit/920,t+i,a+Math.PI/2);
+        }
+      }
+      return;
+    }
     for(let i=0;i<68;i++){
       const speed=.03+(i%7)*.008, k=(i*.618+t*speed)%1;
       const x=((i*.382)%1)*w+Math.sin(i+t)*10;
@@ -145,12 +179,13 @@ function createDeliveryScene(place, style, pictures) {
     if(closed)return;
     const t=now/1000;
     atmosphere(t);
-    if(perform)perform(now-started,{w,h,unit,ctx,line,oval,speck,butterfly,helicopter,ease,clamp,t});
+    if(perform)perform(now-started,{w,h,unit,ctx,sun,swallow,line,oval,speck,butterfly,helicopter,ease,clamp,t});
     if(!closed&&!reduced.matches)raf=requestAnimationFrame(draw);
   }
   size();draw(performance.now());window.addEventListener('resize',size);
   return {
     play(fn){started=performance.now();perform=fn;cancelAnimationFrame(raf);draw(started);},
+    revealLand(k){view.style.setProperty('--land-reveal',k);},
     fade(alpha){view.style.opacity=air.style.opacity=alpha;},
     dispose(){closed=true;cancelAnimationFrame(raf);window.removeEventListener('resize',size);view.remove();air.remove();}
   };
@@ -164,7 +199,8 @@ function startSceneDelivery(html,choice){
   }
   const theme=data('card-theme');
   const place=theme.delivery || ({'noel-desk':'operation-noel','sunflowers-scene':'sunflowers'})[theme.background];
-  if(!['operation-noel','sunflowers'].includes(place))return null;
+  const dawn=place==='first-sun';
+  if(!dawn&&!['operation-noel','sunflowers'].includes(place))return null;
   const pictures=data('card-background-data');
   if(!['landscape','portrait'].every(k=>typeof pictures[k]==='string' && pictures[k].length<=2097152 &&
     /^data:image\/webp;base64,[a-zA-Z0-9+/=]+$/.test(pictures[k])))return null;
@@ -175,7 +211,7 @@ function startSceneDelivery(html,choice){
   const duration=courier?4900:3100;
   const caption=document.createElement('p');
   caption.className='journey-line';caption.style.opacity='0';
-  caption.textContent=winter ? '绝密任务，亲手送达。' : '一只蓝蝶，捎来了晴天。';
+  caption.textContent=dawn ? '新年的第一轮太阳，寄给你。' : winter ? '绝密任务，亲手送达。' : '一只蓝蝶，捎来了晴天。';
   if(courier)wrap.append(caption);
   const skip=document.createElement('button');
   skip.id='arrival-skip';skip.type='button';skip.textContent='跳过开场';skip.hidden=true;
@@ -199,11 +235,19 @@ function startSceneDelivery(html,choice){
     if(focus)document.getElementById('gift-seal').focus({preventScroll:true});
   }
   function reduce(){if(reduced.matches)finish();}
-  function animate(ms,{w,h,unit,ctx,line,oval,speck,butterfly,helicopter,ease,clamp,t}){
+  function animate(ms,{w,h,unit,ctx,sun,swallow,line,oval,speck,butterfly,helicopter,ease,clamp,t}){
     const p=clamp(ms/duration), settle=ease((p-.64)/.36);
     caption.style.opacity=ease((p-.12)/.13)*(1-ease((p-.58)/.13));
     let x=w/2,y=h/2+sy,z=1,angle=0,opacity=1;
-    if(winter&&courier){
+    if(dawn){
+      scene.revealLand(ease((p-(courier?.57:0))/.29));
+      const a=ease((p-(courier?.28:0))/(courier?.4:.85));
+      z=1-(1-a)*(desk?.24:.84);
+      angle=(1-a)*(desk?-.21:Math.sin(p*9)*.36);
+      x+=(1-a)*(desk?-w*.74:Math.sin(p*9)*unit*.18);
+      y+=(1-a)*h*(desk?.44:.22);
+      opacity=ease((p-(courier?.28:0))/.24);
+    }else if(winter&&courier){
       // The two suspension points move with the corners of the rotating paper.
       const size=unit/395, approach=1-(1-clamp(p/.42))**3, leave=ease((p-.59)/.31);
       const drop=ease((p-.23)/.38),release=ease((p-.58)/.29);
@@ -232,7 +276,22 @@ function startSceneDelivery(html,choice){
     stage.style.transform='translate('+(x-w/2)+'px,'+(y-h/2)+'px) rotate('+angle+'rad) scale('+z+')';
     stage.style.opacity=opacity;
     const sx=x+Math.sin(angle)*sw*z*.21,sySeal=y-Math.cos(angle)*sw*z*.21;
-    if(!winter&&courier){
+    if(dawn&&courier){
+      const come=ease(p/.68), away=ease((p-.69)/.29);
+      const r=unit*.092*(1-come)+sw*.127*come;
+      const cx=w*.5+(sx-w*.5)*come+Math.sin(come*6.28)*unit*.16;
+      const cy=h*.43+(sySeal-h*.43)*come-Math.sin(come*3.14)*unit*.22;
+      ctx.globalAlpha=1-ease((p-.58)/.12);
+      sun(cx,cy,r);
+      ctx.globalAlpha=1;
+      for(let i=0;i<3;i++){
+        const a=t*1.3+i*2.09;
+        const dx=Math.cos(a)*r*(1.8-.77*come),dy=Math.sin(a)*r*(1.35-.32*come);
+        const heading=a+Math.PI/2+come*Math.PI/2;
+        const turn=Math.atan2(Math.sin(-.45-heading),Math.cos(-.45-heading));
+        swallow(cx+dx+away*w*.78,cy+dy-away*h*(.25+i*.14),unit/920,t+i,heading+turn*away);
+      }
+    }else if(!winter&&courier){
       // A looping approach, a brief landing on the wax, then a lift into the sun.
       const come=ease(p/.63),go=ease((p-.73)/.265);
       const bx=w*(.5-.62*(1-come)**3)+Math.sin(come*6.28)*unit*.33+(sx-w*.5)*come+go*w*.68;
@@ -251,7 +310,8 @@ function startSceneDelivery(html,choice){
       for(let j=0;j<32;j++){
         const a=j*2.4,r=unit*(.06+flash*(.2+.03*(j%5)));
         const px=sx+Math.cos(a)*r,py=sySeal+Math.sin(a)*r+flash*flash*30;
-        if(winter)speck(px,py,1.6+j%4,'#ffdc88');
+        if(dawn)line(px,py,px+Math.cos(a)*8,py+Math.sin(a)*8,j%2?'#dc4220':'#ffe6bb',1.6);
+        else if(winter)speck(px,py,1.6+j%4,'#ffdc88');
         else oval(px,py,2+j%5,1.9,j%2?'#ffdd62':'#fff6bb',a+flash*4);
       }
       ctx.globalAlpha=1;

@@ -44,11 +44,16 @@ window.setupEnvelopePicker=function(design,actions){
   ];
   const story=actions.starDelivery;
   const noel=actions.delivery==='operation-noel', garden=actions.delivery==='sunflowers';
-  const backdrop=(noel||garden) && JSON.parse(document.getElementById('card-background-data').textContent).landscape;
+  const dawn=actions.delivery==='first-sun';
+  const backdrop=(noel||garden||dawn) && JSON.parse(document.getElementById('card-background-data').textContent).landscape;
   if(story){
     openings[0]=['paper','星轨来信',''];
     openings[1]=['desk','烛光书桌',''];
     openings[2]=['courier','小熊送信',''];
+  }else if(dawn){
+    openings[0]=['paper','卷风来信',miniLetter];
+    openings[1]=['desk','山间来信','<g transform="rotate(-16 50 31)">'+miniLetter+'</g>'];
+    openings[2]=['courier','飞燕衔日','<circle cx="49" cy="32" r="12" fill="#d9401d"/><path fill="#ffe6bb" d="M23 19Q48 19 58 28L74 25L63 32Q54 47 31 48L48 32L29 37L37 30Z"/>'];
   }else if(noel||garden){
     openings[0]=['paper',noel?'金月来信':'花瓣来信',miniLetter];
     openings[1]=['desk',noel?'午夜档案':'池畔日光','<g transform="rotate(-14 50 30)">'+miniLetter+'</g>'];

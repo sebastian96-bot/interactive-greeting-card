@@ -338,15 +338,15 @@ export async function mount(root, data) {
   });
 
   openBtn.addEventListener('click', () => stage.toggleOpen());
-  if (defs.some(def => def.live?.wish || def.live?.butterfly || def.live?.scan)) {
+  if (defs.some(def => def.live?.wish || def.live?.sunrise || def.live?.butterfly || def.live?.scan)) {
     window.addEventListener('message', event => {
       if (event.source !== parent || event.data !== 'greeting:replay') return;
       stage.cancelWish();
       const live = defs[state.index]?.live;
-      if (live?.butterfly || live?.scan) {
+      if (live?.sunrise || live?.butterfly || live?.scan) {
         stage.setOpen(false);
         stage.turnTo('front');
-        if (live.scan) {
+        if (live.sunrise || live.scan) {
           state.touched = false;
           delete hint.dataset.gone;
         }

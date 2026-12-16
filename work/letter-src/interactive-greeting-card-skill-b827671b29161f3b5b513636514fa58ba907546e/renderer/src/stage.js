@@ -336,6 +336,7 @@ export function createStage(
       uTime: time,
       uLive: { value: 1 },
       uCardPx: { value: new THREE.Vector2(def.w, def.h) },
+      ...(life.sunrise && { uSunrise: { value: new THREE.Vector4() } }),
       ...(life.wish && { uWish: { value: new THREE.Vector4() } }),
       ...(life.glows && {
         uGlowAt: vec4s(life.glows),
@@ -353,6 +354,7 @@ export function createStage(
     };
     const liveDefines = life && {
       LIVE: 1,
+      ...(life.sunrise && { SUNRISE: 1 }),
       ...(life.wish && { WISH: 1 }),
       ...(life.glows && { GLOWS: life.glows }),
       ...(life.movers && { MOVERS: life.movers }),
@@ -527,6 +529,7 @@ export function createStage(
         liveOut.move = { a: liveU.uMoveA.value, b: liveU.uMoveB.value, c: liveU.uMoveC.value, d: liveU.uMoveD.value };
       }
       if (life.snowfall) liveOut.snowfall = liveU.uSnow.value;
+      if (life.sunrise) liveOut.sunrise = liveU.uSunrise.value;
       if (life.wish) liveOut.wish = liveU.uWish.value;
       if (life.glows) {
         liveOut.glow = {

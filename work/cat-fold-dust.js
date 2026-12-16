@@ -10,8 +10,10 @@
  function play(){
   clear();const bounds=layer.getBoundingClientRect(),w=bounds.width,h=bounds.height,unit=Math.min(w,h),dpr=Math.min(devicePixelRatio||1,2);
   layer.width=Math.max(1,Math.round(w*dpr));layer.height=Math.max(1,Math.round(h*dpr));g.setTransform(dpr,0,0,dpr,0,0);
-  const count=w<600?115:185,start=performance.now();burst++;root.dataset.openDust='playing';root.dataset.dustBurst=String(burst);
-  const motes=Array.from({length:count},(_,i)=>({delay:Math.random()*.13,at:.06+Math.random()*.88,born:false,x:0,y:0,vx:(Math.random()-.5)*unit*.87,vy:(Math.random()-.56)*unit*.88,r:.65+Math.random()*1.15,star:i%9===0,spin:Math.random()*6.28,life:.9+Math.random()*.85,color:['#d39a3a','#dcb260','#c78d30','#edd29a'][i%4]}));
+  const ink=document.body.dataset.cardBackground==='first-sun-hills';
+  const palette=ink?['#ba3617','#dd4d1e','#241e1a','#f5dbb4']:['#d39a3a','#dcb260','#c78d30','#edd29a'];
+  const count=ink?45:w<600?115:185,start=performance.now();burst++;root.dataset.openDust='playing';root.dataset.dustBurst=String(burst);
+  const motes=Array.from({length:count},(_,i)=>({delay:Math.random()*.13,at:.06+Math.random()*.88,born:false,x:0,y:0,vx:(Math.random()-.5)*unit*.87,vy:(Math.random()-.56)*unit*.88,r:.65+Math.random()*1.15,star:!ink&&i%9===0,spin:Math.random()*6.28,life:.9+Math.random()*.85,color:palette[i%4]}));
   function step(now){
    const elapsed=(now-start)/1000;g.clearRect(0,0,w,h);
    if(elapsed>2){g.globalAlpha=1;root.dataset.openDust='idle';frame=0;return}

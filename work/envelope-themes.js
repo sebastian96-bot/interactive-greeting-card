@@ -1,6 +1,8 @@
 // Shared palette and artwork for editor thumbnails and recipient envelopes.
 window.GreetingEnvelopeThemes=(()=>{
   const icons={
+    dawn:'<path d="M4 31h40M9 36h30M16 41h16M12 30a12 12 0 0 1 24 0" stroke-width="2.2"/>'+
+      Array.from({length:9},(_,i)=>'<path transform="rotate('+(i-4)*19+' 24 30)" d="M24 14V'+(i%2?9:5)+'" stroke-width="2"/>').join(''),
     sunflower:'<circle cx="24" cy="24" r="7"/>'+Array.from({length:14},(_,i)=>
       '<path transform="rotate('+i*360/14+' 24 24)" d="M24 16Q19 11 24 4Q29 11 24 16Z"/>').join('')+
       '<path d="M21 22h.3M26 21h.3M24 25h.3M28 25h.3M21 27h.3" stroke-width="2"/>',
@@ -23,7 +25,10 @@ window.GreetingEnvelopeThemes=(()=>{
   function useIllustration(art){
     const image=art?.starEnvelope;
     if(typeof image!=='string'||image.length>2097152||!/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(image))return;
-    const preset=art['sunflowers-inside'] ? {
+    const preset=art['first-sun-ride'] ? {
+      id:'star-bear',name:'梯上来信',desc:'山间长梯 · 朱红日出火漆',paper:'#f9e3bf',flap:'#efcfa4',
+      wax:'#bc3218',light:'#ee6236',dark:'#661909',ink:'#ffe7c3',foil:'#cf3818',icon:'dawn',image
+    } : art['sunflowers-inside'] ? {
       id:'star-bear',name:'睡莲池来信',desc:'花船 · 蜜金向日葵火漆',paper:'#accfc1',flap:'#8cbab1',
       wax:'#d88e22',light:'#ffe18b',dark:'#89420c',ink:'#fff4bf',foil:'#fae498',icon:'sunflower',image
     } : {id:'star-bear',name:'星夜邮笺',desc:'山间灯火 · 金色星月火漆',paper:'#122c68',flap:'#153784',wax:'#d89a38',light:'#ffeb9c',dark:'#88501c',ink:'#fff1b2',foil:'#ffda83',icon:'moon',decor:'stars',image};
@@ -41,6 +46,7 @@ window.GreetingEnvelopeThemes=(()=>{
     const t=find(id);if(!t)return false;
     wrap.dataset.envelopeTheme=t.id;
     wrap.toggleAttribute('data-sunflower',t.icon==='sunflower');
+    wrap.toggleAttribute('data-dawn',t.icon==='dawn');
     wrap.style.setProperty('--env-illustration',t.image?'url("'+t.image+'")':'none');
     for(const key of ['paper','flap','wax','light','dark','ink','foil'])wrap.style.setProperty('--env-'+key,t[key]);
     seal.innerHTML=icon(t);

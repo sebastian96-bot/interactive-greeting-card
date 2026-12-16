@@ -36,7 +36,7 @@ def wrapper_assets(glass=False, delivery=None):
     if delivery == 'star-bear':
         # The theme carries its own desk, so omit the generic desk photos.
         bundle = star_delivery(viewer_assets)
-    elif delivery in ('sunflowers', 'operation-noel'):
+    elif delivery in ('sunflowers', 'operation-noel', 'first-sun'):
         bundle = scene_delivery(viewer_assets)
     if not glass:
         return bundle
