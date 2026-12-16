@@ -7,7 +7,8 @@ window.packageGreetingCard = function(cardHtml) {
     const html=JSON.parse(document.getElementById('gift-card-payload').textContent);
     const frame=document.getElementById('card');
     const settings=GiftEnvelope.prepare(frame,html);
-    const themed=typeof startStarDelivery==='function' && startStarDelivery(html,settings.style);
+    const themed=(typeof startStarDelivery==='function' && startStarDelivery(html,settings.style))
+      || (typeof startSceneDelivery==='function' && startSceneDelivery(html,settings.style));
     const arrival=themed || startArrival(settings.style);
     if(!themed)arrival.configure(settings);
     frame.onload=arrival.reveal;

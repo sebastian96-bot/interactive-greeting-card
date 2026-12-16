@@ -5913,10 +5913,18 @@ window.setupEnvelopePicker=function(design,actions){
     ['courier','小动物邮差','<path fill="#e9a365" stroke="#724735" d="M26 33L26 9L43 18H57L74 9V33A24 18 0 1 1 26 33Z"/><ellipse fill="#22505a" cx="50" cy="14" rx="19" ry="9"/><circle cx="50" cy="13" r="4" fill="#ffd383"/><g fill="#432a22"><circle cx="40" cy="31" r="3"/><circle cx="60" cy="31" r="3"/><path d="M46 35h8l-4 4z"/></g><g transform="translate(0 27)">'+miniLetter+'</g>']
   ];
   const story=actions.starDelivery;
+  const noel=actions.delivery==='operation-noel', garden=actions.delivery==='sunflowers';
+  const backdrop=(noel||garden) && JSON.parse(document.getElementById('card-background-data').textContent).landscape;
   if(story){
     openings[0]=['paper','星轨来信',''];
     openings[1]=['desk','烛光书桌',''];
     openings[2]=['courier','小熊送信',''];
+  }else if(noel||garden){
+    openings[0]=['paper',noel?'金月来信':'花瓣来信',miniLetter];
+    openings[1]=['desk',noel?'午夜档案':'池畔日光','<g transform="rotate(-14 50 30)">'+miniLetter+'</g>'];
+    openings[2]=['courier',noel?'直升机投递':'蓝蝶送信',noel?
+      '<circle cx="53" cy="29" r="24" fill="#efbb5e"/><path fill="#191613" d="M11 19L47 26Q68 17 78 34L73 38H49L43 30L13 23L9 14ZM55 26V17H23V15H88V17H59V26ZM48 41H78L74 43H46Z"/>':
+      '<path fill="#217cb8" stroke="#103361" stroke-width="2" d="M50 32C9-19 12 27 32 35C21 56 47 54 50 37C53 54 79 56 68 35C88 27 91-19 50 32Z"/>'];
   }else{
     const photo=GREETING_ENVELOPE_ASSETS.css.match(/url\("data:image\/webp;base64,[^"]+"\)/);
     if(photo)arrivals.style.setProperty('--desk-preview',photo[0]);
@@ -5925,7 +5933,9 @@ window.setupEnvelopePicker=function(design,actions){
     const b=document.createElement('button');
     b.type='button';b.dataset.arrivalChoice=id;
     b.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 61">'+icon+'</svg>'+label;
-    if(story){
+    if(backdrop){
+      b.querySelector('svg').style.background='url("'+backdrop+'") center/cover';
+    }else if(story){
       const scene='url("'+story.path+'") center '+(id==='paper'?'10%':'60%')+'/cover';
       b.querySelector('svg').style.background=id==='desk'?'url("'+story.desk+'") center top/cover':
         id==='courier'?'url("'+story.steps+'") 0 70%/200% auto no-repeat, '+scene:scene;
@@ -5964,7 +5974,8 @@ window.packageGreetingCard = function(cardHtml) {
     const html=JSON.parse(document.getElementById('gift-card-payload').textContent);
     const frame=document.getElementById('card');
     const settings=GiftEnvelope.prepare(frame,html);
-    const themed=typeof startStarDelivery==='function' && startStarDelivery(html,settings.style);
+    const themed=(typeof startStarDelivery==='function' && startStarDelivery(html,settings.style))
+      || (typeof startSceneDelivery==='function' && startSceneDelivery(html,settings.style));
     const arrival=themed || startArrival(settings.style);
     if(!themed)arrival.configure(settings);
     frame.onload=arrival.reveal;
@@ -6089,7 +6100,7 @@ function bootStationery() {
   const fonts={ink:'"Caveat","Segoe Print","Kaiti SC",KaiTi,cursive',hand:'"Kaiti SC","STKaiti","KaiTi","DFKai-SB",cursive',serif:'"Songti SC",SimSun,"Noto Serif CJK SC",serif',sans:'system-ui,sans-serif',script:'Georgia,"Times New Roman","Kaiti SC",KaiTi,serif'};
   const d=state.design;
   const art=JSON.parse(el('le-set-art')?.textContent||'{}');
-  if(art.starDelivery) d.arrivalStyle ||= 'courier';
+  if(theme.delivery) d.arrivalStyle ||= 'courier';
   if(art.poinsettia) names.poinsettia='一品红';
   if(restored && theme.legacyDraft && !d.starEdition){
     if(d.envelopeTheme==='midnight') d.envelopeTheme=theme.envelopeTheme;
@@ -6508,6 +6519,7 @@ el('le-font').onchange=async()=>{
   /* envelope-picker:mount */
   window.setupEnvelopePicker(d,{
     starDelivery:art.starDelivery,
+    delivery:theme.delivery,
     tab:switchTab,
     select:()=>{dirty=true;persistDraft();},
     preview:async()=>{await settleArt();if(!valid)return;result.srcdoc=html(false);layout.hidden=true;result.hidden=false;el('le-preview').hidden=true;el('le-back').hidden=false;el('le-title').textContent='信封预览';}

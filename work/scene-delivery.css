@@ -1,0 +1,24 @@
+/* Keep the real sealed envelope between the scenery and the courier. */
+#gift-wrap[data-journey] :is(#gift-skip,#gift-caption){visibility:hidden}
+#gift-wrap[data-journey] .gift-stage{z-index:2;pointer-events:none;animation:none;transition:none;translate:none;will-change:transform,opacity;filter:drop-shadow(0 12px 16px #152c3966)}
+#gift-wrap[data-journey] #arrival-skip{z-index:5;top:auto;bottom:max(16px,env(safe-area-inset-bottom))}
+#gift-wrap[data-journey=operation-noel] #arrival-skip{border-color:#eac77c80;color:#ffe4ac;background:#181511cc}
+#gift-wrap[data-journey=sunflowers] #arrival-skip{background:#264e51ce;color:#fffcec}
+#gift-wrap[data-journey] #gift-seal::after{content:"";position:absolute;inset:-115%;background:radial-gradient(closest-side,#fffee2,#f9b6447a 20%,transparent 68%);opacity:var(--stamp-flash,0);pointer-events:none}
+.journey-view,.journey-air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.journey-view{z-index:1;background:#100f0e}
+.journey-view[data-place=sunflowers]{background:linear-gradient(155deg,#819c7e,#b7cedd 46%,#f9eac4)}
+.journey-view[data-place=star-bear]{background:radial-gradient(ellipse at 56% 59%,#214381,#071c52 49%,#061238)}
+.journey-view::before,.journey-view::after{content:"";position:absolute;inset:0}
+.journey-view::before{background:var(--land) center/cover no-repeat}
+@media(max-aspect-ratio:1){.journey-view::before{background-image:var(--portrait)}}
+.journey-view[data-place=star-bear][data-style=desk]::before{background-size:100% 100%}
+.journey-view[data-place=sunflowers]::after{background:linear-gradient(115deg,#164e4522,transparent 37%,#ffedb577 55%,transparent 74%);mix-blend-mode:screen;animation:pond-sun 5s ease-in-out infinite alternate}
+@keyframes pond-sun{from{transform:translateX(-14%);opacity:.34}to{transform:translateX(10%);opacity:.9}}
+.journey-view canvas{position:absolute;inset:0;width:100%;height:100%}
+.journey-air{z-index:3}
+.journey-line{position:absolute;z-index:4;bottom:12%;width:100%;margin:0;text-align:center;pointer-events:none;
+  color:#ffdb92;text-shadow:0 2px 5px #100900;letter-spacing:.14em;font:clamp(14px,4vw,20px)/1.6 Georgia,"Songti SC",SimSun,serif}
+#gift-wrap[data-journey=sunflowers] .journey-line{color:#fffce3;text-shadow:0 1px 3px #132e42,0 0 12px #244e4d,0 1px 6px #163638}
+@media(max-height:560px){.journey-line{bottom:6%;width:70%;left:6%}}
+@media(prefers-reduced-motion:reduce){.journey-view::after{animation:none!important}}

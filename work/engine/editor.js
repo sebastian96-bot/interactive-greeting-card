@@ -26,7 +26,7 @@ function bootStationery() {
   const fonts={ink:'"Caveat","Segoe Print","Kaiti SC",KaiTi,cursive',hand:'"Kaiti SC","STKaiti","KaiTi","DFKai-SB",cursive',serif:'"Songti SC",SimSun,"Noto Serif CJK SC",serif',sans:'system-ui,sans-serif',script:'Georgia,"Times New Roman","Kaiti SC",KaiTi,serif'};
   const d=state.design;
   const art=JSON.parse(el('le-set-art')?.textContent||'{}');
-  if(art.starDelivery) d.arrivalStyle ||= 'courier';
+  if(theme.delivery) d.arrivalStyle ||= 'courier';
   if(art.poinsettia) names.poinsettia='一品红';
   if(restored && theme.legacyDraft && !d.starEdition){
     if(d.envelopeTheme==='midnight') d.envelopeTheme=theme.envelopeTheme;
@@ -445,6 +445,7 @@ el('le-font').onchange=async()=>{
   /* envelope-picker:mount */
   window.setupEnvelopePicker(d,{
     starDelivery:art.starDelivery,
+    delivery:theme.delivery,
     tab:switchTab,
     select:()=>{dirty=true;persistDraft();},
     preview:async()=>{await settleArt();if(!valid)return;result.srcdoc=html(false);layout.hidden=true;result.hidden=false;el('le-preview').hidden=true;el('le-back').hidden=false;el('le-title').textContent='信封预览';}

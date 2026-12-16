@@ -1,7 +1,9 @@
 {
   "glassControls": true,
+  "delivery": "sunflowers",
   "softBackdrop": true,
   "design": {
+    "arrivalStyle": "courier",
     "to": "亲爱的朋友：",
     "from": "——你的朋友",
     "set": "sunflowers-inside",

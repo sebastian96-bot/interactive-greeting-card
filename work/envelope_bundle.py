@@ -26,12 +26,18 @@ def star_delivery(bundle):
     return dict(bundle, css=bundle['css']+'\n'+(folder/'delivery.css').read_text('utf8'),
                 js=bundle['js']+'\n'+(folder/'delivery.js').read_text('utf8'))
 
+def scene_delivery(bundle):
+    return dict(bundle, css=bundle['css']+'\n'+(work/'scene-delivery.css').read_text('utf8'),
+                js=bundle['js']+'\n'+(work/'scene-delivery.js').read_text('utf8'))
+
 
 def wrapper_assets(glass=False, delivery=None):
     bundle = assets
     if delivery == 'star-bear':
         # The theme carries its own desk, so omit the generic desk photos.
         bundle = star_delivery(viewer_assets)
+    elif delivery in ('sunflowers', 'operation-noel'):
+        bundle = scene_delivery(viewer_assets)
     if not glass:
         return bundle
     return dict(bundle,
