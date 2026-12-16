@@ -1024,7 +1024,9 @@ export function createStage(
         LAMP - EYE,
       );
     }
-    lamp.value.lerp(lampAim, 1 - Math.exp(-dt * (ptr.over ? 9 : 3)));
+    // A painted wish cover uses the current pointer ray. Only ease the return to idle.
+    if (ptr.over && item.life?.wish && item.def.paint) lamp.value.copy(lampAim);
+    else lamp.value.lerp(lampAim, 1 - Math.exp(-dt * (ptr.over ? 9 : 3)));
     lampOn.value = lerp(lampOn.value, ptr.over ? 1 : 0.7, 1 - Math.exp(-dt * 4));
 
     const tilting = !st.tr && ptr.down && ptr.mode === 'tilt';
