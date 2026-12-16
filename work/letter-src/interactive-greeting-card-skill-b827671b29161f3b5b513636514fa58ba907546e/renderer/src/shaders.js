@@ -400,16 +400,21 @@ export const PANEL_FRAG = /* glsl */ `
     float caught = smoothstep(0.35, 2.4, studio(reflect(-V, Nb)));
     vec3 Lp = normalize(uLamp - vViewPos);
     float nh = max(dot(Nb, normalize(Lp + V)), 0.0);
-  #if defined(WISH) && defined(PAINT)
+  #ifdef SOFT_COVER
     // Follow the projected cursor even when the card tilts. The lamp is aimed
     // at 1.2 times the ray intersection on the plane 6 units from the eye.
     vec2 cursorDelta = vViewPos.xy + uLamp.xy * (vViewPos.z / 7.2);
     vec2 slope = cursorDelta * 0.40 + (Nb - N).xy * 0.55;
     nh = inversesqrt(1.0 + dot(slope, slope));
-    gloss *= 0.28;
+    const float sheen = 0.28;
+    gloss *= sheen;
   #endif
     float hot = pow(nh, 220.0) * uLampOn;
     float glow = pow(nh, 28.0) * uLampOn;
+  #if defined(SOFT_COVER) && !defined(PAINT)
+    hot *= sheen;
+    glow *= sheen;
+  #endif
 
     // the paper: matte stock under a soft key, with a breath of sheen where the lamp is
     vec3 paper = base * (0.8 + 0.26 * ndl) + glow * 0.03;

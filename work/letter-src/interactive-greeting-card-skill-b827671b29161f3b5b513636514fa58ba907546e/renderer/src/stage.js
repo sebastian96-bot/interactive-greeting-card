@@ -396,8 +396,9 @@ export function createStage(
     const backEdge = edge(backU);
     const coverMats = [coverEdge, coverEdge, coverEdge, coverEdge];
     // the renders have their own paper fibre; a front drawn here (`tooth: 1`) gets the stage's
-    const alive = life ? { defines: liveDefines, uniforms: liveU } : {};
-    coverMats.push(face(coverU, tex.front, { value: 1 }, def.tooth ?? 0, onPrint, alive), face(coverU, tex.left, inside, 1));
+    // Cover lighting is independent of optional interactions, including the candle.
+    const front = { defines: { ...liveDefines, SOFT_COVER: 1 }, uniforms: liveU };
+    coverMats.push(face(coverU, tex.front, { value: 1 }, def.tooth ?? 0, onPrint, front), face(coverU, tex.left, inside, 1));
     const backMats = [backEdge, backEdge, backEdge, backEdge];
     backMats.push(face(backU, tex.right, inside, 1), face(backU, tex.back, { value: 1 }, 1));
     const insertEdge = edge(insertU, stock(IVORY));
@@ -418,7 +419,7 @@ export function createStage(
     const topper = topped
       ? new THREE.Mesh(
           shadowGeometry,
-          face(coverU, tex.front, { value: 1 }, def.tooth ?? 0, onPrint, { defines: { TOPPER: 1 } }),
+          face(coverU, tex.front, { value: 1 }, def.tooth ?? 0, onPrint, { defines: { SOFT_COVER: 1, TOPPER: 1 } }),
         )
       : null;
     if (topper) topper.material.side = THREE.DoubleSide;
@@ -487,7 +488,7 @@ export function createStage(
           uLift: { value: l },
         };
         const look = face(coverU, [m, f], { value: 1 }, 0, onPrint, {
-          defines: { ...liveDefines, PIECE: 1 },
+          defines: { ...front.defines, PIECE: 1 },
           uniforms: { ...liveU, ...placeU },
         });
         look.transparent = true;
@@ -1024,9 +1025,9 @@ export function createStage(
         LAMP - EYE,
       );
     }
-    // A painted wish cover uses the current pointer ray. Only ease the return to idle.
-    if (ptr.over && item.life?.wish && item.def.paint) lamp.value.copy(lampAim);
-    else lamp.value.lerp(lampAim, 1 - Math.exp(-dt * (ptr.over ? 9 : 3)));
+    // Follow the current pointer ray. Only ease the return to idle.
+    if (ptr.over) lamp.value.copy(lampAim);
+    else lamp.value.lerp(lampAim, 1 - Math.exp(-dt * 3));
     lampOn.value = lerp(lampOn.value, ptr.over ? 1 : 0.7, 1 - Math.exp(-dt * 4));
 
     const tilting = !st.tr && ptr.down && ptr.mode === 'tilt';
