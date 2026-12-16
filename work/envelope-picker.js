@@ -42,12 +42,24 @@ window.setupEnvelopePicker=function(design,actions){
     ['desk','光影书桌','<g transform="rotate(-12 50 31)">'+miniLetter+'</g>'],
     ['courier','小动物邮差','<path fill="#e9a365" stroke="#724735" d="M26 33L26 9L43 18H57L74 9V33A24 18 0 1 1 26 33Z"/><ellipse fill="#22505a" cx="50" cy="14" rx="19" ry="9"/><circle cx="50" cy="13" r="4" fill="#ffd383"/><g fill="#432a22"><circle cx="40" cy="31" r="3"/><circle cx="60" cy="31" r="3"/><path d="M46 35h8l-4 4z"/></g><g transform="translate(0 27)">'+miniLetter+'</g>']
   ];
-  const photo=GREETING_ENVELOPE_ASSETS.css.match(/url\("data:image\/webp;base64,[^"]+"\)/);
-  if(photo)arrivals.style.setProperty('--desk-preview',photo[0]);
+  const story=actions.starDelivery;
+  if(story){
+    openings[0]=['paper','星轨来信',''];
+    openings[1]=['desk','烛光书桌',''];
+    openings[2]=['courier','小熊送信',''];
+  }else{
+    const photo=GREETING_ENVELOPE_ASSETS.css.match(/url\("data:image\/webp;base64,[^"]+"\)/);
+    if(photo)arrivals.style.setProperty('--desk-preview',photo[0]);
+  }
   for(const [id,label,icon] of openings){
     const b=document.createElement('button');
     b.type='button';b.dataset.arrivalChoice=id;
     b.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 61">'+icon+'</svg>'+label;
+    if(story){
+      const scene='url("'+story.path+'") center '+(id==='paper'?'10%':'60%')+'/cover';
+      b.querySelector('svg').style.background=id==='desk'?'url("'+story.desk+'") center top/cover':
+        id==='courier'?'url("'+story.steps+'") 0 70%/200% auto no-repeat, '+scene:scene;
+    }
     b.onclick=()=>{design.arrivalStyle=id;sync();actions.select();};
     arrivals.append(b);
   }

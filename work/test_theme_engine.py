@@ -39,6 +39,20 @@ class ThemeTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '独立构图'):
             render(self.other, '', '', preview=True)
 
+    def test_star_delivery_is_opt_in(self):
+        page, _ = render(self.original, '', '')
+        self.assertEqual(section(page, 'letter-state')['design']['arrivalStyle'], 'courier')
+        images = section(page, 'le-set-art')['starDelivery']
+        self.assertEqual(set(images), {'steps', 'path', 'desk', 'wide'})
+        for src in images.values():
+            self.assertTrue(src.startswith('data:image/webp;base64,') and len(src) <= 2097152)
+        self.assertIn('function startStarDelivery(', page)
+        self.change('theme', delivery=None)
+        generic, _ = render(self.other, '', '')
+        self.assertNotIn('starDelivery', section(generic, 'le-set-art'))
+        self.assertNotIn('function startStarDelivery(', generic)
+        self.assertIn('function startArrival(', generic)
+
     def test_independent_theme(self):
         base, _ = render(self.original, '', '')
         self.change('card', name='A & B', message='第二张</script>%%title%%', insideAlt='新插画')

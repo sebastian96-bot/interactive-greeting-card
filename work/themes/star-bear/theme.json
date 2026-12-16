@@ -1,5 +1,6 @@
 {
   "glassControls": true,
+  "delivery": "star-bear",
   "design": {
     "to": "亲爱的朋友：",
     "paper": "meadow",
@@ -21,6 +22,7 @@
       "from": 100
     },
     "envelopeTheme": "star-bear",
+    "arrivalStyle": "courier",
     "starEdition": 2,
     "background": "star-meadow",
     "stamps": [

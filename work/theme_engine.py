@@ -132,10 +132,13 @@ def render(folder, renderer, share_config, preview=False):
         raise ValueError('信封插画超过展示页限制，请压缩至 1.5 MiB 以内')
     art.update({theme['set']: images['inside'], 'themePaper': images['paper'],
                 'starEnvelope': images['envelope']})
+    delivery = theme.get('delivery')
+    if delivery == 'star-bear':
+        art['starDelivery'] = {key: image(folder/(key+'.webp')) for key in ('steps','path','desk','wide')}
     backgrounds = dict(room=image(ENGINE / 'room.webp'), landscape=images['background'],
                        portrait=images['mobile'])
     glass = theme.get('glassControls', False)
-    program = '\n'.join([export_helper(glass), read(ENGINE / 'reader.js'),
+    program = '\n'.join([export_helper(glass, delivery), read(ENGINE / 'reader.js'),
                          read(ENGINE / 'editor.js')])
     if glass:
         program += '\n' + read(ENGINE / 'glass.js')

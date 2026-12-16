@@ -21,16 +21,26 @@ for image in desk_images:
     css = css.replace('url("'+image+'")', 'url("data:image/webp;base64,'+data+'")')
 assets = dict(viewer_assets, css=css)
 
-def wrapper_assets(glass=False):
+def star_delivery(bundle):
+    folder = work/'themes/star-bear'
+    return dict(bundle, css=bundle['css']+'\n'+(folder/'delivery.css').read_text('utf8'),
+                js=bundle['js']+'\n'+(folder/'delivery.js').read_text('utf8'))
+
+
+def wrapper_assets(glass=False, delivery=None):
+    bundle = assets
+    if delivery == 'star-bear':
+        # The theme carries its own desk, so omit the generic desk photos.
+        bundle = star_delivery(viewer_assets)
     if not glass:
-        return assets
-    return dict(assets,
-                css=assets['css'] + '\n' + (work/'engine/glass.css').read_text('utf8'),
-                js=assets['js'] + '\n' + (work/'engine/glass.js').read_text('utf8'))
+        return bundle
+    return dict(bundle,
+                css=bundle['css'] + '\n' + (work/'engine/glass.css').read_text('utf8'),
+                js=bundle['js'] + '\n' + (work/'engine/glass.js').read_text('utf8'))
 
 
-def export_helper(glass=False):
-    bundle = json.dumps(wrapper_assets(glass), ensure_ascii=False).replace('<', '\\u003c')
+def export_helper(glass=False, delivery=None):
+    bundle = json.dumps(wrapper_assets(glass, delivery), ensure_ascii=False).replace('<', '\\u003c')
     return '\n'.join(['/* envelope-export:start */', sound, 'installCardOpeningSound();',
                       themes, picker, 'const GREETING_ENVELOPE_ASSETS=' + bundle + ';',
                       (work/'envelope-export.js').read_text('utf8'), '/* envelope-export:end */', ''])

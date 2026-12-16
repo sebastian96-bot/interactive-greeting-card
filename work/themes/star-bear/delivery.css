@@ -1,0 +1,57 @@
+/* The miniature in the bear's paws becomes the real, interactive envelope. */
+#gift-wrap[data-star-delivery] .gift-stage{
+  animation:none;transition:none;transform:none;pointer-events:none;z-index:2;
+  filter:drop-shadow(0 8px 16px #0006);will-change:transform,opacity
+}
+#gift-wrap[data-star-delivery] :is(#gift-caption,#gift-skip){visibility:hidden}
+#gift-wrap[data-star-delivery] #arrival-skip{
+  z-index:5;top:auto;bottom:max(16px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right));
+  color:#fff1d0;background:#071a43ad;border-color:#edd19a61;letter-spacing:.08em
+}
+#star-journey,#star-journey .vista,#star-journey .air,#star-journey .bear-walk,#star-journey canvas{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden
+}
+#star-journey{z-index:1;background:#051747;isolation:isolate}
+#star-journey .vista{background-position:center;background-size:cover;background-image:var(--hill)}
+#star-journey .air{background:linear-gradient(180deg,#02103012,transparent 50%,#010d3040)}
+#star-journey .bear-walk{
+  inset:auto 0 0 0;overflow:visible;width:100%;height:100%;
+  filter:drop-shadow(0 3px 4px #0003);transform-origin:50% 100%
+}
+#star-journey .bear-body{
+  position:absolute;bottom:0;left:50%;width:80.03%;height:100%;margin-left:-40.015%;
+  background:var(--steps) 0 0/200% 200% no-repeat;will-change:background-position
+}
+#star-journey .paw-shadow{
+  position:absolute;bottom:0;left:50%;width:61%;height:10%;margin-left:-30.5%;
+  background:radial-gradient(ellipse,#010618ab 6%,transparent 70%);border-radius:50%
+}
+#star-journey .warmth{
+  position:absolute;top:43%;left:50%;width:43%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,#ffdc7a8c,#ffa01430 44%,transparent);mix-blend-mode:screen;
+  animation:bear-light 1.9s ease-in-out infinite alternate
+}
+#star-journey .spark{position:absolute;z-index:1;top:0;left:0;width:44px;height:44px;margin:-22px;
+  background:radial-gradient(closest-side,#fff9ce,#ffb22b77 26%,transparent);filter:drop-shadow(0 0 4px #ffb33e)}
+#star-journey .spark::before{content:"";position:absolute;inset:4px;background:#fff4bd;
+  clip-path:polygon(50% 0,54% 40%,78% 23%,61% 46%,100% 50%,60% 54%,77% 77%,54% 60%,50% 100%,46% 60%,23% 77%,40% 54%,0 50%,40% 46%,23% 23%,46% 40%)}
+#star-journey .wish-line{
+  position:absolute;bottom:9%;width:100%;margin:0;text-align:center;letter-spacing:.14em;color:#ffe5ab;
+  text-shadow:0 2px 5px #000,0 1px 18px #051439;font:clamp(14px,4vw,20px)/1.55 Georgia,"Songti SC",serif
+}
+#gift-wrap[data-star-delivery] #gift-seal::after{
+  content:"";position:absolute;inset:-105%;pointer-events:none;opacity:var(--wax-shine,0);
+  background:radial-gradient(closest-side,#fffbd3 0%,#ffc24599 25%,#fd9a191a 65%,transparent)
+}
+#gift-wrap[data-star-delivery=desk] .vista{background-image:var(--desk);background-size:100% 100%}
+#gift-wrap[data-star-delivery=desk] .air{
+  background:radial-gradient(ellipse at 14% 11%,#ffd05d99 0%,#ff8e2433 12%,transparent 38%);
+  animation:bear-light 1s ease-in-out infinite alternate;mix-blend-mode:screen
+}
+@media(min-aspect-ratio:1){
+  #gift-wrap[data-star-delivery=desk] .vista{background-image:var(--wide-desk)}
+  #gift-wrap[data-star-delivery=desk] .air{background:radial-gradient(ellipse at 18% 23%,#ffc96c88,transparent 28%)}
+}
+@keyframes bear-light{0%{opacity:.45}30%{opacity:.78}48%{opacity:.6}100%{opacity:1}}
+@media(max-height:510px){#star-journey .wish-line{bottom:4%}}
+@media(prefers-reduced-motion:reduce){#star-journey *{animation:none!important}}
