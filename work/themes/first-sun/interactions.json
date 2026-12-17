@@ -1,0 +1,26 @@
+{
+  "sunrise": {
+    "light": 0,
+    "hint": "点红日唤醒新年 · 点空白处开卡",
+    "prompt": "许个愿，再点一下红日",
+    "blessing": "太阳出发了，愿你一路都是好天气。"
+  },
+  "glows": [
+    {"at":[623,369],"r":86,"reach":196,"kind":"breathe","color":[1,0.36,0.11],"level":0.4,"halo":0.08,"emit":0.18,"rake":0.1,"wash":0.002}
+  ],
+  "movers": {
+    "eye":{"pivot":[276,618],"area":[276,626,106,53],"soft":0.3,"blink":[4,9],"react":"blink"},
+    "ear":{"pivot":[395,565],"tip":[512,738],"width":70,"soft":0.54,"twitch":[5,7,14],"react":"twitch","wind":0.2},
+    "beard":{"pivot":[119,891],"tip":[95,1013],"width":68,"soft":0.42,"sway":[1.6,0.3],"kick":12,"wind":0.7},
+    "gentleman":{"pivot":[535,564],"area":[535,503,52,83],"soft":0.35,"sway":[0.6,0.34],"kick":5,"wind":0.12}
+  },
+  "taps": [
+    {"area":[623,369,110,108],"sunrise":true,"kick":["gentleman"]},
+    {"area":[535,509,47,81],"sunrise":true,"kick":["gentleman"]},
+    {"area":[274,623,117,92],"kick":["eye","ear"]},
+    {"area":[463,666,95,116],"kick":["ear","eye"]},
+    {"area":[134,832,130,175],"kick":["beard","ear"]},
+    {"area":[445,1205,164,58],"twinkle":[[359,1174],[500,1180],[556,1238]]}
+  ],
+  "greet":["ear","gentleman"]
+}

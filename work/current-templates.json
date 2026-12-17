@@ -1,13 +1,15 @@
 {
   "engine": [
     "star-bear.html",
-    "sunflowers.html"
+    "sunflowers.html",
+    "first-sun.html",
+    "operation-noel.html"
   ],
   "templates": [
     "star-bear.html",
     "sunflowers.html",
-    "window-snow.html",
-    "lantern-stars.html"
+    "first-sun.html",
+    "operation-noel.html"
   ],
   "recipients": {}
 }

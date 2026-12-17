@@ -1,0 +1,68 @@
+{
+  "glassControls": true,
+  "delivery": "first-sun",
+  "design": {
+    "to": "亲爱的朋友：",
+    "from": "——你的朋友",
+    "set": "first-sun-ride",
+    "paper": "first-sun-ivory",
+    "background": "first-sun-hills",
+    "envelopeTheme": "star-bear",
+    "arrivalStyle": "courier",
+    "align": "center",
+    "spacing": "1.45",
+    "fonts": {
+      "to": "serif",
+      "body": "serif",
+      "from": "serif"
+    },
+    "colors": {
+      "to": "#992b15",
+      "body": "#231c18",
+      "from": "#982812"
+    },
+    "scales": {
+      "to": 96,
+      "body": 92,
+      "from": 88
+    },
+    "stamps": []
+  },
+  "backgroundName": "墨山归燕",
+  "paperOption": [
+    "初日笺",
+    "#fce6c3",
+    "#edd1a4"
+  ],
+  "setOption": {
+    "name": "羊角里的初日",
+    "detail": "跃过山丘 · 初日笺",
+    "board": "#f7dfba",
+    "font": "serif",
+    "align": "center",
+    "mark": "seal",
+    "x": 0.84,
+    "y": 0.82,
+    "s": 0.066
+  },
+  "framing": [
+    [
+      12,
+      50
+    ],
+    [
+      8,
+      50
+    ],
+    [
+      8,
+      50
+    ],
+    [
+      50,
+      12
+    ]
+  ],
+  "fallbackColor": "#1a1614",
+  "accent": "#9e311d"
+}

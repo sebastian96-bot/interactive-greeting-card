@@ -1,0 +1,68 @@
+{
+  "glassControls": true,
+  "delivery": "operation-noel",
+  "design": {
+    "arrivalStyle": "courier",
+    "to": "亲爱的朋友：",
+    "from": "——你的朋友",
+    "set": "noel-mission",
+    "paper": "noel-file",
+    "background": "noel-desk",
+    "envelopeTheme": "star-bear",
+    "align": "center",
+    "spacing": "1.43",
+    "fonts": {
+      "to": "hand",
+      "body": "hand",
+      "from": "hand"
+    },
+    "colors": {
+      "to": "#94241c",
+      "body": "#21180f",
+      "from": "#86251a"
+    },
+    "scales": {
+      "to": 98,
+      "body": 95,
+      "from": 92
+    },
+    "stamps": []
+  },
+  "backgroundName": "午夜档案室",
+  "paperOption": [
+    "机密信笺",
+    "#ffeac3",
+    "#e7ce9e"
+  ],
+  "setOption": {
+    "name": "圣诞特别行动",
+    "detail": "雪山机场 · 机密信笺",
+    "board": "#e7c992",
+    "font": "hand",
+    "align": "center",
+    "mark": "star",
+    "x": 0.5,
+    "y": 0.78,
+    "s": 0.055
+  },
+  "framing": [
+    [
+      50,
+      50
+    ],
+    [
+      50,
+      50
+    ],
+    [
+      50,
+      50
+    ],
+    [
+      50,
+      50
+    ]
+  ],
+  "fallbackColor": "#100f0e",
+  "accent": "#8b211b"
+}
