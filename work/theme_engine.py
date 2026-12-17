@@ -120,6 +120,10 @@ def render(folder, renderer, share_config, preview=False):
     card = json.loads(read(folder / 'card.json'))
     theme = json.loads(read(folder / 'theme.json'))
     design = theme.pop('design')
+    if 'singleArrival' in theme:
+        if theme['singleArrival'] not in ('paper', 'desk', 'courier'):
+            raise ValueError('singleArrival 需为 paper、desk 或 courier')
+        design['arrivalStyle'] = theme['singleArrival']
     theme.update({k: design[k] for k in ['set', 'background', 'paper', 'envelopeTheme']})
     theme['insideAlt'] = card.pop('insideAlt')
     title = escape(card['name'])

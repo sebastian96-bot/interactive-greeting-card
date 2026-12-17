@@ -5936,9 +5936,10 @@ window.setupEnvelopePicker=function(design,actions){
   `;dialog.append(style);
   const tab=document.createElement('button');tab.type='button';tab.dataset.tab='envelope';tab.textContent='信封与开场';tab.onclick=()=>actions.tab('envelope');dialog.querySelector('nav').append(tab);
   const pane=document.createElement('div');pane.dataset.pane='envelope';pane.hidden=true;
-  pane.innerHTML=`
+  const openingControls=actions.singleArrival ? '' : `
     <p class="le-caption">开场动画</p>
-    <div id="le-arrivals" role="group" aria-label="开场动画"></div>
+    <div id="le-arrivals" role="group" aria-label="开场动画"></div>`;
+  pane.innerHTML=`${openingControls}
     <button type="button" id="le-envelope-preview">预览开场与拆信</button>
     <p class="le-caption">信封款式</p>
     <div id="le-envelopes"></div><p id="le-envelope-current" role="status" aria-live="polite"></p>`;
@@ -5970,9 +5971,10 @@ window.setupEnvelopePicker=function(design,actions){
       '<path fill="#217cb8" stroke="#103361" stroke-width="2" d="M50 32C9-19 12 27 32 35C21 56 47 54 50 37C53 54 79 56 68 35C88 27 91-19 50 32Z"/>'];
   }else{
     const photo=GREETING_ENVELOPE_ASSETS.css.match(/url\("data:image\/webp;base64,[^"]+"\)/);
-    if(photo)arrivals.style.setProperty('--desk-preview',photo[0]);
+    if(photo)arrivals?.style.setProperty('--desk-preview',photo[0]);
   }
   for(const [id,label,icon] of openings){
+    if(!arrivals)break;
     const b=document.createElement('button');
     b.type='button';b.dataset.arrivalChoice=id;
     b.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 61">'+icon+'</svg>'+label;
@@ -5988,7 +5990,7 @@ window.setupEnvelopePicker=function(design,actions){
   }
   function sync(){
     const opening=openings.find(([id])=>id===design.arrivalStyle)||openings[0];
-    arrivals.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arrivalChoice===opening[0])));
+    arrivals?.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arrivalChoice===opening[0])));
     pane.querySelectorAll('[data-envelope-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.envelopeChoice===design.envelopeTheme)));
     const selected=themes.find(design.envelopeTheme);
     pane.querySelector('#le-envelope-current').textContent=selected?'已选择：'+selected.name+' · 下载和分享会保留此款信封':'当前保留经典奶油信封，选择上方任一款即可更换。';
@@ -6143,7 +6145,8 @@ function bootStationery() {
   const fonts={ink:'"Caveat","Segoe Print","Kaiti SC",KaiTi,cursive',hand:'"Kaiti SC","STKaiti","KaiTi","DFKai-SB",cursive',serif:'"Songti SC",SimSun,"Noto Serif CJK SC",serif',sans:'system-ui,sans-serif',script:'Georgia,"Times New Roman","Kaiti SC",KaiTi,serif'};
   const d=state.design;
   const art=JSON.parse(el('le-set-art')?.textContent||'{}');
-  if(theme.delivery) d.arrivalStyle ||= 'courier';
+  if(theme.singleArrival) d.arrivalStyle = theme.singleArrival;
+  else if(theme.delivery) d.arrivalStyle ||= 'courier';
   if(art.poinsettia) names.poinsettia='一品红';
   if(restored && theme.legacyDraft && !d.starEdition){
     if(d.envelopeTheme==='midnight') d.envelopeTheme=theme.envelopeTheme;
@@ -6562,6 +6565,7 @@ el('le-font').onchange=async()=>{
   /* envelope-picker:mount */
   window.setupEnvelopePicker(d,{
     starDelivery:art.starDelivery,
+    singleArrival:theme.singleArrival,
     delivery:theme.delivery,
     tab:switchTab,
     select:()=>{dirty=true;persistDraft();},

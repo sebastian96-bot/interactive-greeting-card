@@ -25,6 +25,8 @@ New-Item -ItemType Directory -Force -Path "work/dist/$id" | Out-Null
 
 对照 `work/themes/star-bear/` 理解现有字段，不从其他卡的 HTML 提取引擎。
 
+新卡只设计一套开场。根据主图和故事自行决定如何把信送到收件人面前。用 `--arrival` 指定最接近的基础动作，或在 `theme.json` 顶层设置 `singleArrival`。可用 `paper`（信笺飘入）、`desk`（桌面揭晓）或 `courier`（角色递信）。默认值为 `paper`。只为选定的动作适配本卡的画面与节奏。预览和实际下载时检查开场一致，更换信封不改变开场。旧主题未设置该字段时保留原有选项。
+
 - `card.json` 填写标题、封面与内页描述、图库图注、互动简介、正文、背面文字和材质。编辑器用 `message` 初始化正文。保留用户原文，检查祝福、称呼与落款有没有重复。
 - `art.json` 按 [美术与互动](direction.md) 逐项写清 `style` 和七份 `briefs`。将主图放入主题目录，按主图实际像素在 `samples` 写取色点，如 `{"天空":[58,290]}`。下方第一条命令为单张关联图输出参考信息，按需替换 inside。生成或编辑关联图时实际附上主图。七份 WebP 都放到主题目录，信封预留编码开销，控制在 1.5 MiB 以内。
 - `theme.json` 改成此次的字色、称呼、署名、纸色、印章、套装说明、环境和按钮配色。保持 set、paper、background 各自独立。`framing` 依次为默认、宽高比不超过 7/5、1/1、31/50 时的背景取景百分比 [x,y]。`envelopeTheme` 的 `star-bear` 是沿用现有插画信封的兼容标识，`starEnvelope` 装载本主题的 envelope.webp。检查默认月亮火漆是否合适。切换到纯色预设会失去独立插画。新增火漆样式时检查本地包装与线上展示页的兼容性。

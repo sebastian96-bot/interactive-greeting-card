@@ -26,7 +26,8 @@ function bootStationery() {
   const fonts={ink:'"Caveat","Segoe Print","Kaiti SC",KaiTi,cursive',hand:'"Kaiti SC","STKaiti","KaiTi","DFKai-SB",cursive',serif:'"Songti SC",SimSun,"Noto Serif CJK SC",serif',sans:'system-ui,sans-serif',script:'Georgia,"Times New Roman","Kaiti SC",KaiTi,serif'};
   const d=state.design;
   const art=JSON.parse(el('le-set-art')?.textContent||'{}');
-  if(theme.delivery) d.arrivalStyle ||= 'courier';
+  if(theme.singleArrival) d.arrivalStyle = theme.singleArrival;
+  else if(theme.delivery) d.arrivalStyle ||= 'courier';
   if(art.poinsettia) names.poinsettia='一品红';
   if(restored && theme.legacyDraft && !d.starEdition){
     if(d.envelopeTheme==='midnight') d.envelopeTheme=theme.envelopeTheme;
@@ -445,6 +446,7 @@ el('le-font').onchange=async()=>{
   /* envelope-picker:mount */
   window.setupEnvelopePicker(d,{
     starDelivery:art.starDelivery,
+    singleArrival:theme.singleArrival,
     delivery:theme.delivery,
     tab:switchTab,
     select:()=>{dirty=true;persistDraft();},

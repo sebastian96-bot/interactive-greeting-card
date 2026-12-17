@@ -11,7 +11,9 @@ def write(folder, name, data):
         out.write('\n')
 
 
-def create(project, slug, title, message):
+def create(project, slug, title, message, arrival='paper'):
+    if arrival not in ('paper', 'desk', 'courier'):
+        raise ValueError('开场动作需为 paper、desk 或 courier')
     if not re.fullmatch(r'[a-z][a-z0-9]*(?:-[a-z0-9]+)*', slug):
         raise ValueError('使用小写字母开头的英文目录名，可以包含数字和连字符')
     if slug in {'con', 'prn', 'aux', 'nul'} or re.fullmatch('(com|lpt)[1-9]', slug):
@@ -47,6 +49,7 @@ def create(project, slug, title, message):
     mark = dict(type='star', x=.5, y=.78, s=.06, setMark=True)
     write(folder, 'theme.json', {
         'glassControls': True,
+        'singleArrival': arrival,
         'design': {
             'to': '', 'from': '', 'set': slug+'-inside', 'paper': slug+'-paper',
             'background': slug+'-scene', 'envelopeTheme': 'star-bear',
@@ -67,11 +70,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('slug')
     parser.add_argument('--title', required=True)
+    parser.add_argument('--arrival', default='paper', help='本卡唯一的开场动作，可用 paper、desk 或 courier')
     parser.add_argument('--message-file', type=Path, help='UTF-8 祝福正文，可留空后填')
     parser.add_argument('--project', type=Path, default=Path.cwd())
     args = parser.parse_args()
     body = args.message_file.read_text('utf-8-sig') if args.message_file else ''
     try:
-        print(create(args.project.resolve(), args.slug, args.title, body))
+        print(create(args.project.resolve(), args.slug, args.title, body, args.arrival))
     except (OSError, ValueError) as exc:
         parser.error(str(exc))

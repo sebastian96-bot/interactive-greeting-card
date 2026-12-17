@@ -47,8 +47,18 @@ class ThemeTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '独立构图'):
             render(self.other, '', '', preview=True)
 
+    def test_single_arrival(self):
+        self.change('theme', singleArrival='desk')
+        page, _ = render(self.other, '', '')
+        self.assertEqual(section(page, 'card-theme')['singleArrival'], 'desk')
+        self.assertEqual(section(page, 'letter-state')['design']['arrivalStyle'], 'desk')
+        self.change('theme', singleArrival='unknown')
+        with self.assertRaisesRegex(ValueError, 'singleArrival'):
+            render(self.other, '', '', preview=True)
+
     def test_star_delivery_is_opt_in(self):
         page, _ = render(self.original, '', '')
+        self.assertNotIn('singleArrival', section(page, 'card-theme'))
         self.assertEqual(section(page, 'letter-state')['design']['arrivalStyle'], 'courier')
         images = section(page, 'le-set-art')['starDelivery']
         self.assertEqual(set(images), {'steps', 'path', 'desk', 'wide'})
